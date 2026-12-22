@@ -10,15 +10,15 @@ All arXiv HTML versions below were retrieved on **2026-12-22**. License labels a
 
 | Topic | Source | Pin and license |
 | --- | --- | --- |
-| Local SGD and FedAvg through time complexity | Adrien Fradin, Peter Richtárik, Alexander Tyurin, *Local SGD and Federated Averaging Through the Lens of Time Complexity* | [arXiv:2509.23207v1](https://arxiv.org/abs/2509.23207v1), submitted 2025-09-27. **arXiv.org perpetual non-exclusive license**. |
-| Outer optimizers in Local SGD | Ahmed Khaled, Satyen Kale, Arthur Douillard, Chi Jin, et al., *Understanding Outer Optimizers in Local SGD: Learning Rates, Momentum, and Acceleration* | [arXiv:2509.10439v3](https://arxiv.org/abs/2509.10439v3), submitted 2025-09-12. **arXiv.org perpetual non-exclusive license**. |
-| Heterogeneous-Horizon Exact-Weight Local SGD | Dmitry Pasechnyuk-Vilensky, Martin Takáč, *Heterogeneous-Horizon Exact-Weight Local SGD* | [arXiv:2604.24463v2](https://arxiv.org/abs/2604.24463v2), submitted 2026-04-27. **CC BY 4.0**. |
-| LOSCAR-SGD | Yassine Maziane, Ammar Mahran, Artavazd Maranjyan, Peter Richtárik, *LOSCAR-SGD: Local SGD with Communication-Computation Overlap and Delay-Corrected Sparse Model Averaging* | [arXiv:2605.20866v1](https://arxiv.org/abs/2605.20866v1), submitted 2026-05-20. **CC BY 4.0**. |
-| LoDAdaC | Wei Liu, Anweshit Panda, Ujwal Pandey, Haven Cook, et al., *LoDAdaC: a unified local training-based decentralized framework with adaptive gradients and compressed communication* | [arXiv:2604.09970v1](https://arxiv.org/abs/2604.09970v1), submitted 2026-04-11. **arXiv.org perpetual non-exclusive license**. |
-| SNOO (related optimizer result) | Dominik Kallusky, Vinay Rao, Vishal Nandavanam, Hao-Jun Michael Shi, et al., *SNOO: Step-K Nesterov Outer Optimizer - The Surprising Effectiveness of Nesterov Momentum Applied to Pseudo-Gradients* | [arXiv:2510.15830v1](https://arxiv.org/abs/2510.15830v1), submitted 2025-10-17. **arXiv.org perpetual non-exclusive license**. |
-| GPA (related optimizer result) | Aaron Defazio, Konstantin Mishchenko, Parameswaran Raman, Hao-Jun Michael Shi, et al., *Smoothing DiLoCo with Primal Averaging for Faster Training of LLMs* | [arXiv:2512.17131v3](https://arxiv.org/abs/2512.17131v3), submitted 2025-12-18. **CC BY 4.0**. |
+| Local SGD and FedAvg through time complexity | Adrien Fradin, Peter Richtárik, Alexander Tyurin, *Local SGD and Federated Averaging Through the Lens of Time Complexity* | [arXiv:2509.23207v1](https://arxiv.org/abs/2509.23207v1), v1 submitted 2025-09-27. **arXiv.org perpetual non-exclusive license**. |
+| Outer optimizers in Local SGD | Ahmed Khaled, Satyen Kale, Arthur Douillard, Chi Jin, et al., *Understanding Outer Optimizers in Local SGD: Learning Rates, Momentum, and Acceleration* | [arXiv:2509.10439v3](https://arxiv.org/abs/2509.10439v3), v1 submitted 2025-09-12. **arXiv.org perpetual non-exclusive license**. |
+| Heterogeneous-Horizon Exact-Weight Local SGD | Dmitry Pasechnyuk-Vilensky, Martin Takáč, *Heterogeneous-Horizon Exact-Weight Local SGD* | [arXiv:2604.24463v2](https://arxiv.org/abs/2604.24463v2), v1 submitted 2026-04-27. **CC BY 4.0**. |
+| LOSCAR-SGD | Yassine Maziane, Ammar Mahran, Artavazd Maranjyan, Peter Richtárik, *LOSCAR-SGD: Local SGD with Communication-Computation Overlap and Delay-Corrected Sparse Model Averaging* | [arXiv:2605.20866v1](https://arxiv.org/abs/2605.20866v1), v1 submitted 2026-05-20. **CC BY 4.0**. |
+| LoDAdaC | Wei Liu, Anweshit Panda, Ujwal Pandey, Haven Cook, et al., *LoDAdaC: a unified local training-based decentralized framework with adaptive gradients and compressed communication* | [arXiv:2604.09970v1](https://arxiv.org/abs/2604.09970v1), v1 submitted 2026-04-11. **arXiv.org perpetual non-exclusive license**. |
+| SNOO (related optimizer result) | Dominik Kallusky, Vinay Rao, Vishal Nandavanam, Hao-Jun Michael Shi, *SNOO: Step-K Nesterov Outer Optimizer - The Surprising Effectiveness of Nesterov Momentum Applied to Pseudo-Gradients* | [arXiv:2510.15830v1](https://arxiv.org/abs/2510.15830v1), v1 submitted 2025-10-17. **arXiv.org perpetual non-exclusive license**. |
+| GPA (related optimizer result) | Aaron Defazio, Konstantin Mishchenko, Parameswaran Raman, Hao-Jun Michael Shi, et al., *Smoothing DiLoCo with Primal Averaging for Faster Training of LLMs* | [arXiv:2512.17131v3](https://arxiv.org/abs/2512.17131v3), v1 submitted 2025-12-18. **CC BY 4.0**. |
 
-Cross-referenced in the note but documented elsewhere: IsoLoCo (`2607.03011v1`, CC BY 4.0) and single global merging (`2507.06542v4`, CC BY 4.0) in `../merging-distributed-aggregation/`.
+Cross-referenced in the note but documented elsewhere: single global merging (`2507.06542v4`, CC BY 4.0) in `../merging-distributed-aggregation/`; cross-run data-mixture and trajectory merging in `../merging-pretraining-runs/`.
 
 ## Verification performed
 
@@ -33,7 +33,7 @@ Cross-referenced in the note but documented elsewhere: IsoLoCo (`2607.03011v1`, 
 - The Local SGD time-complexity paper's negative result is about canonical Local SGD under a specific computation/communication time model; the constructive Dual/Decaying Local SGD proposals are theoretical and up to logarithmic factors.
 - The outer-optimizer analysis is for Generalized Local SGD; applying it directly to DiLoCo with AdamW/Muon inner optimizers and outer momentum is heuristic unless the assumptions hold.
 - HEW-Local SGD is convex finite-sum theory; its local-control baseline is conservative and the general heterogeneous theory is less sharp than the structured comparison regimes.
-- LOSCAR-SGD is data-homogeneous and smooth non-convex; LoDAdaC's convergence theory uses an exponential-decay neighborhood and its experiments are image classification and small GPT-style models.
+- LOSCAR-SGD is data-homogeneous and smooth non-convex; LoDAdaC's convergence theory assumes smoothness, lower-boundedness, a doubly stochastic mixing matrix, almost-surely bounded gradients (stronger than bounded variance), and a contractive-error compressor, and its experiments are image classification and small GPT-style models.
 - SNOO and GPA are author-reported optimizer results covered in more detail in `../diloco-family/`; this note includes them only as related optimizer evidence.
 - No upstream code, data, weights, checkpoints, or logs are vendored. Licenses vary as listed above.
 
