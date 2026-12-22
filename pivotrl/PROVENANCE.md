@@ -35,6 +35,7 @@
 - The E2E RL comparison is specific to the SWE-Bench setup and its rollout-turn and wall-clock accounting; it is not a universal compute claim.
 - The large-scale Nemotron result is a **mixed-environment pipeline**, not an isolated PivotRL ablation; other RL environments handle reasoning and chat.
 - Local verifiers differ by domain and can be coarse. The SWE-Bench local verifier matches tool-call names only and does not score tool arguments or patch quality at every turn.
+- The tau2-Bench ablation's strict-reward row also uses unfiltered candidates (`D_cand`), so the paper's "remove one at a time" wording is not a clean single-component ablation for that row.
 - The reviewed paper HTML links to Nemo Gym/Nemo RL frameworks and a related dataset; it does not identify a dedicated PivotRL implementation repository in those reviewed links. Do not infer one.
 - No upstream training, evaluation, or tests were run. No paper PDF, post text/images, code, dataset rows, figures, weights, checkpoints, logs, or benchmark/canary tasks are vendored.
 
