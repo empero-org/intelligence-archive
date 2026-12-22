@@ -72,6 +72,7 @@ Content is added incrementally. Current topic folders include:
 - [COUNT offline n-gram precompute](count-ngram-precompute/) — offline corpus counting, packed host tables, and inference-time table swapping.
 - [Titans and MIRAS neural memory](titans-miras-memory/) — test-time memorization, attentional bias, retention, and online optimization.
 - [Local inference measurements](local-inference-measurements/) — firsthand Qwen3.5-9B Q4_K_M Colab T4 measurements with transcribed evidence and provenance.
+- [Synthetic Persona Pretraining (SPP)](synthetic-persona-pretraining/) — constitution-grounded pretraining reflections, persona binding, scaling, evaluation caveats, and artifact-rights notes.
 
 Each topic folder includes a README and PROVENANCE with source/version/license details and contribution-rights statements.  
 
