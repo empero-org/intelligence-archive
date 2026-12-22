@@ -48,6 +48,9 @@ Content is added incrementally. Current topic folders include:
 - [Language model training benchmarks](language-model-training/) — speedrun, Slowrun, and forward-only Noise, with shared provenance and third-party notices.
 - [Optimization](optimization/) — Muon, zeroth-order methods, DUST, ANVIL, and step-efficient training benchmarks.
 - [MuonH and MuonC](muonh-muonc/) — Hyperball norm projection versus corrected weight decay for Muon, with paper pins, implementation caveats, and reported results.
+- [Pretraining checkpoint merging](https://github.com/empero-org/intelligence-archive/tree/main/pretraining-checkpoint-merging) — same-trajectory checkpoint merging during pretraining: LAWA, Bayesian-optimized merging, PMA, WSM, Anytime Pretraining, Extra-Merge, PACE, TSA, QAM, and LNWA.
+- [Merging across pretraining runs](https://github.com/empero-org/intelligence-archive/tree/main/merging-pretraining-runs) — data-mixture merges, trajectory soups, continual-pretraining experts, independent-model symmetry alignment, and fine-tune boundary cautions.
+- [Weight-averaging mechanisms](https://github.com/empero-org/intelligence-archive/tree/main/weight-averaging-mechanisms) — local quadratic variance reduction, rank-1 trajectory geometry, reconstruction limits, lag–noise trade-offs, schedule–estimator interaction, and failure modes.
 - [Pretraining data sanitization](pretraining-data-sanitization/) and [data mixing](pretraining-data-mixing/).
 - [RL task generation](rl-task-generation/) and [agentic environments](agentic-environments/).
 - [PivotRL](pivotrl/) — local on-policy rollouts from SFT trajectories, pivot filtering, verifier-based rewards, and agentic post-training evaluation.
@@ -55,6 +58,11 @@ Content is added incrementally. Current topic folders include:
 - [Abliteration](abliteration/), [refusal mechanisms](refusal-mechanisms/), [refusal-removal methods](refusal-removal-methods/), and [abliteration evaluation](abliteration-evaluation/).
 - [Inference systems](inference-systems/), [large-scale MoE](large-scale-moe/), [quantization](quantization/), and [serving economics](serving-economics/).
 - [Dense to MoE](dense-to-moe/) — converting dense checkpoints into mixture-of-experts models, with method map, evidence, and reproduction limits.
+- [DiLoCo optimizer family](https://github.com/empero-org/intelligence-archive/tree/main/diloco-family) — low-communication distributed pretraining: DiLoCo, Streaming DiLoCo, scaling laws, MuLoCo, SparseLoCo, IsoLoCo, DiLoCoX, SNOO, GPA, and local-SGD theory.
+- [DiLoCo systems and resilience](https://github.com/empero-org/intelligence-archive/tree/main/diloco-systems) — asynchronous and gossip DiLoCo, decoupled learners, heterogeneity, MoE routing under infrequent sync, scheduling, and downstream drift.
+- [Merging-inspired distributed aggregation](https://github.com/empero-org/intelligence-archive/tree/main/merging-distributed-aggregation) — IsoLoCo/Iso-C, single global merging in decentralized learning, and federated merging/personalization.
+- [Decentralized and federated pretraining](https://github.com/empero-org/intelligence-archive/tree/main/decentralized-federated-pretraining) — internet-scale runs, churn tolerance, sparse parameter gossip, data-sovereign MoE, and heterogeneous low-bandwidth training.
+- [Local SGD and federated-averaging theory](https://github.com/empero-org/intelligence-archive/tree/main/local-sgd-theory) — time complexity, outer learning rates and momentum, heterogeneous horizons, sparse/overlapped communication, and adaptive compressed decentralized training.
 - [Latent feedback](latent-feedback/), [looped and recurrent transformers](looped-transformers/), and [YOCO and cross-layer KV-cache sharing](yoco/) — consolidated research notes, implementation provenance, and original examples.
 - [OmegaLoop](omegaloop/) — looped MoE with cross-loop residual updates, stochastic depth training, speculative decoding, and shift-residual parallel decoding; author-reported results and reproduction limits.
 - [Kernel optimization](kernel-optimization/), [profiling and debugging](kernel-profiling-debugging/), and [rigorous benchmarking](kernel-benchmarking/) — compilation, memory-hierarchy, profiling, correctness, and reproducibility research.
