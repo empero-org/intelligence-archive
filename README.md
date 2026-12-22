@@ -47,6 +47,7 @@ Content is added incrementally. Current topic folders include:
 
 - [Language model training benchmarks](language-model-training/) — speedrun, Slowrun, and forward-only Noise, with shared provenance and third-party notices.
 - [Optimization](optimization/) — Muon, zeroth-order methods, DUST, ANVIL, and step-efficient training benchmarks.
+- [MuonH and MuonC](muonh-muonc/) — Hyperball norm projection versus corrected weight decay for Muon, with paper pins, implementation caveats, and reported results.
 - [Pretraining data sanitization](pretraining-data-sanitization/) and [data mixing](pretraining-data-mixing/).
 - [RL task generation](rl-task-generation/) and [agentic environments](agentic-environments/).
 - [PivotRL](pivotrl/) — local on-policy rollouts from SFT trajectories, pivot filtering, verifier-based rewards, and agentic post-training evaluation.
