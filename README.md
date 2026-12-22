@@ -57,6 +57,7 @@ Content is added incrementally. Current topic folders include:
 - [Linear attention foundations](linear-attention-foundations/), [FLA, DeltaNet, and GDN](linear-attention-fla-gdn/), and [evaluation and serving](linear-attention-evaluation/) — recurrence theory, implementations, scaling, and counterevidence.
 - [Mechanistic interpretability foundations](mech-interp-foundations/), [causal interventions](mech-interp-causal/), and [SAEs and automation](mech-interp-sae/) — representation methods, causal evaluation, and scalable feature extraction.
 - [RWKV](rwkv/), [sliding window attention foundations](swa-foundations/) and [systems/evaluation](swa-systems/), and [sparse attention families](sparse-attention/) — recurrent inference, local attention, and verified sparse-attention mechanisms.
+- [DoSA++](dosapp/) — training-free approximate sparse-attention indexing, with report and repository provenance.
 - [Residual stream foundations](residual-foundations/), [Block Attention Res and ResFormer](block-attention-res/), [MHAR and MSAR](mhar-msar/), [MUDD and MUDDFormer](mudd-family/), and [mHC residual stabilization](mhc-residual/) — residual-stream theory, architecture variants, and stabilization research.
 - [Pretrain-index mirror](pretrain-index/) — curated technique entries by pillar with source commits, exclusion records, provenance, and license notices.
 - [Interpretable weight-space programming](interpretable-weight-space-programming/) — LLM-written interpretable transformers and brain encoding models, with arXiv and reproducibility notes.
