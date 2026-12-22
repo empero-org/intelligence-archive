@@ -49,6 +49,7 @@ Content is added incrementally. Current topic folders include:
 - [Optimization](optimization/) — Muon, zeroth-order methods, DUST, ANVIL, and step-efficient training benchmarks.
 - [Pretraining data sanitization](pretraining-data-sanitization/) and [data mixing](pretraining-data-mixing/).
 - [RL task generation](rl-task-generation/) and [agentic environments](agentic-environments/).
+- [PivotRL](pivotrl/) — local on-policy rollouts from SFT trajectories, pivot filtering, verifier-based rewards, and agentic post-training evaluation.
 - [Activation steering](activation-steering/), [energy-based fine-tuning](energy-based-fine-tuning/), and [classic energy-based models](classic-energy-based-models/).
 - [Abliteration](abliteration/), [refusal mechanisms](refusal-mechanisms/), [refusal-removal methods](refusal-removal-methods/), and [abliteration evaluation](abliteration-evaluation/).
 - [Inference systems](inference-systems/), [large-scale MoE](large-scale-moe/), [quantization](quantization/), and [serving economics](serving-economics/).
