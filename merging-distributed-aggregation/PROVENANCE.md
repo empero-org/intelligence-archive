@@ -10,12 +10,12 @@ All arXiv HTML versions below were retrieved on **2026-12-22**. License labels a
 
 | Topic | Source | Pin and license |
 | --- | --- | --- |
-| DiLoCo (background) | Arthur Douillard et al., *DiLoCo: Distributed Low-Communication Training of Language Models* | [arXiv:2311.08105v3](https://arxiv.org/abs/2311.08105v3), submitted 2023-11-14. **arXiv.org perpetual non-exclusive license**. |
-| Merging-inspired aggregation in DiLoCo (IsoLoCo) | Stefan Horoi, Benjamin Thérien, Guy Wolf, Eugene Belilovsky, *Can Model Merging Improve Aggregation in DiLoCo?* | [arXiv:2607.03011v1](https://arxiv.org/abs/2607.03011v1), submitted 2026-07-03. **CC BY 4.0**. |
-| Iso-C / isotropic merging | Daniel Marczak, Simone Magistri, Sebastian Cygert, Bartłomiej Twardowski, Andrew D. Bagdanov, Joost van de Weijer, *No Task Left Behind: Isotropic Model Merging with Common and Task-Specific Subspaces* | [arXiv:2502.04959v3](https://arxiv.org/abs/2502.04959v3), submitted 2025-02-07. **CC BY 4.0**. Code: <https://github.com/danielm1405/iso-merging> (not inspected or executed). |
-| Single global merging in decentralized learning | Tongtian Zhu et al., *On the Surprising Effectiveness of a Single Global Merging in Decentralized Learning* | [arXiv:2507.06542v4](https://arxiv.org/abs/2507.06542v4), submitted 2025-07-09. **CC BY 4.0**. |
-| FedFiOT | Quan Minh Nguyen, Hoang M. Ngo, Bhakti Chowkwale, Yasaman Keshtkarjahromi, My T. Thai, *FedFiOT: Fisher-Weighted Optimal Transport for Model Merging in One-Shot and Few-Round Federated Learning* | [arXiv:2611.06783v1](https://arxiv.org/abs/2611.06783v1), submitted 2026-11-04. **CC BY-NC-SA 4.0**. |
-| Potara (federated-local merging) | Yinan Zou, Md Kamran Chowdhury Shisher, Christopher G. Brinton, Vishrant Tripathi, *Communication-Efficient Personalized Adaptation via Federated-Local Model Merging* | [arXiv:2602.18658v2](https://arxiv.org/abs/2602.18658v2), submitted 2026-02-20. **CC BY 4.0**. |
+| DiLoCo (background) | Arthur Douillard et al., *DiLoCo: Distributed Low-Communication Training of Language Models* | [arXiv:2311.08105v3](https://arxiv.org/abs/2311.08105v3), v1 submitted 2023-11-14. **arXiv.org perpetual non-exclusive license**. |
+| Merging-inspired aggregation in DiLoCo (IsoLoCo) | Stefan Horoi, Benjamin Thérien, Guy Wolf, Eugene Belilovsky, *Can Model Merging Improve Aggregation in DiLoCo?* | [arXiv:2607.03011v1](https://arxiv.org/abs/2607.03011v1), v1 submitted 2026-07-03. **CC BY 4.0**. |
+| Iso-C / isotropic merging | Daniel Marczak, Simone Magistri, Sebastian Cygert, Bartłomiej Twardowski, Andrew D. Bagdanov, Joost van de Weijer, *No Task Left Behind: Isotropic Model Merging with Common and Task-Specific Subspaces* | [arXiv:2502.04959v3](https://arxiv.org/abs/2502.04959v3), v1 submitted 2025-02-07. **CC BY 4.0**. Code: <https://github.com/danielm1405/iso-merging> (not inspected or executed). |
+| Single global merging in decentralized learning | Tongtian Zhu et al., *On the Surprising Effectiveness of a Single Global Merging in Decentralized Learning* | [arXiv:2507.06542v4](https://arxiv.org/abs/2507.06542v4), v1 submitted 2025-07-09. **CC BY 4.0**. |
+| FedFiOT | Quan Minh Nguyen, Hoang M. Ngo, Bhakti Chowkwale, Yasaman Keshtkarjahromi, My T. Thai, *FedFiOT: Fisher-Weighted Optimal Transport for Model Merging in One-Shot and Few-Round Federated Learning* | [arXiv:2611.06783v1](https://arxiv.org/abs/2611.06783v1), v1 submitted 2026-11-04. **CC BY-NC-SA 4.0**. |
+| Potara (federated-local merging) | Yinan Zou, Md Kamran Chowdhury Shisher, Christopher G. Brinton, Vishrant Tripathi, *Communication-Efficient Personalized Adaptation via Federated-Local Model Merging* | [arXiv:2602.18658v2](https://arxiv.org/abs/2602.18658v2), v1 submitted 2026-02-20. **CC BY 4.0**. |
 
 ## Verification performed
 
@@ -28,7 +28,7 @@ All arXiv HTML versions below were retrieved on **2026-12-22**. License labels a
 
 - Results are **author-reported** and not independently replicated. IsoLoCo is evaluated only up to 1B dense Transformer language models, with no MoE/efficient-attention/hybrid architectures and no convergence proof for merging-based outer steps.
 - The single-global-merging empirical results are vision tasks (Tiny ImageNet, CIFAR-100); some experiments use decentralized AdamW while the theory is on decentralized SGD. The paper says observations are consistent with decentralized SGD, but LLM-scale validation is absent.
-- FedFiOT and Potara are federated-learning settings at vision/language fine-tuning scale, not LLM pretraining. FedFiOT's experiments are on unspecified vision-style FL datasets in the abstract; its code and exact dataset list are not vendored or audited here.
+- FedFiOT and Potara are federated-learning settings at vision/fine-tuning scale, not LLM pretraining. FedFiOT evaluates CIFAR-10, SVHN, and CINIC-10 image recognition with a small CNN and Dirichlet client partitions; Potara evaluates vision and language benchmarks. Their code was not audited or vendored here.
 - Potara uses a linear-mode-connectivity/variance-trace bound; its closed-form weights depend on those assumptions and on the specific federated/local model pair.
 - Communication budgets, model scales, data heterogeneity, and number of rounds differ across the cited papers. Percentage gains should not be compared across settings.
 - No upstream code, data, weights, checkpoints, or logs are vendored. Code links are for provenance only and were not executed or license-audited.
