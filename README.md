@@ -87,6 +87,8 @@ Content is added incrementally. Current topic folders include:
 - [Titans and MIRAS neural memory](titans-miras-memory/) — test-time memorization, attentional bias, retention, and online optimization.
 - [Local inference measurements](local-inference-measurements/) — firsthand Qwen3.5-9B Q4_K_M Colab T4 measurements with transcribed evidence and provenance.
 - [Synthetic Persona Pretraining (SPP)](synthetic-persona-pretraining/) — constitution-grounded pretraining reflections, persona binding, scaling, evaluation caveats, and artifact-rights notes.
+- [Byte-level models](byte-level/) — tokenizer-free family map across byte-level BPE, isotropic character models, and fixed, rule, entropy, or learned dynamic patching, with bits-per-byte evaluation guidance and cross-language length-bias caveats.
+- [State space models](state-space-models/) — canonical SSM line from HiPPO and S4 through S5, H3, Mamba/S6, Mamba-2/SSD, Mamba-3, and the Jamba and Zamba hybrids, with copying-task counterevidence and evidence limits.
 
 Each topic folder includes a README and PROVENANCE with source/version/license details and contribution-rights statements.  
 

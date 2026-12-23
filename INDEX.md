@@ -17,6 +17,7 @@ intelligence-archive/
 ├── activation-steering/
 ├── agentic-environments/
 ├── block-attention-res/
+├── byte-level/
 ├── chorus-ple-ngram-memory/
 ├── classic-energy-based-models/
 ├── count-ngram-precompute/
@@ -103,6 +104,7 @@ intelligence-archive/
 ├── serving-economics/
 ├── sparks-weight-space-programming/
 ├── sparse-attention/
+├── state-space-models/
 ├── swa-foundations/
 ├── swa-systems/
 ├── synthetic-persona-pretraining/
@@ -126,6 +128,7 @@ Each entry gives the folder's own title and a one- or two-sentence summary drawn
 - [activation-steering](activation-steering/) — Activation Steering — Pain Axis and Related Methods. Here, activation steering means adding or modifying a direction in a model's residual stream. It is not the same as single-neuron gating or other neuron-specific interventions.
 - [agentic-environments](agentic-environments/) — Agentic Environments. Covers SWE-bench, SWE-Gym, SWE-smith, WebArena, OSWorld, and AgentBench, with attention to verifiable rewards and environment construction.
 - [block-attention-res](block-attention-res/) — Block Attention Residuals and ResFormer. This note compares two different ideas that are easy to conflate: attention over earlier states across network depth, and residual connections inside a Transformer's value pathway.
+- [byte-level](byte-level/) — Byte-level models: reading bytes instead of subwords. An original family map of tokenizer-free language models: byte-level BPE, isotropic character models, fixed and dynamic patching, and learned chunking, plus bits-per-byte evaluation pitfalls and the SuperBPE counterpoint.
 - [chorus-ple-ngram-memory](chorus-ple-ngram-memory/) — Chorus-PLE and n-gram memory embeddings: a critical comparison. An original critical comparison of Chorus-PLE and related n-gram/memory-embedding methods, separating reported claims from source-verified behavior.
 - [classic-energy-based-models](classic-energy-based-models/) — Classic energy-based models for language. Classic sequence-level EBMs assign an energy to a whole sequence or candidate text and may be trained with contrastive or noise-contrastive estimation and sampled with MCMC, Langevin dynamics, or importance sampling.
 - [count-ngram-precompute](count-ngram-precompute/) — COUNT: Offline n-gram count tables for host-memory language models. Before OLMo-core training, COUNT counts token n-grams through order 6 offline, applies stupid-backoff scores, and packs top-K continuations plus 8-bit scores into a host-mmap’ed table.
@@ -183,6 +186,7 @@ Each entry gives the folder's own title and a one- or two-sentence summary drawn
 - [serving-economics](serving-economics/) — Serving economics — cost, goodput, pricing, and offload. Serving cost, goodput, pricing, and offload: how API prices, token accounting, and hardware utilization translate into per-request economics.
 - [sparks-weight-space-programming](sparks-weight-space-programming/) — Sparks of Weight-Space Programming. The experiments cover reading a network’s task or language, editing a failing network, writing networks from scratch, constructing a 1.5M-weight Go network, detecting sycophancy, and improving mathematical reasoning.
 - [sparse-attention](sparse-attention/) — Sparse attention families. Compares sparse-attention designs by what support each query reads, how that support is chosen, and what state remains in the cache — NSA, DSA, CSA/CSA2, MSA/MSA2, HySparse, HISA, MInference, and more.
+- [state-space-models](state-space-models/) — State Space Models: from HiPPO through Mamba-3 and the SSM–attention hybrids. An original synthesis of the canonical SSM line from HiPPO and S4 through Mamba-3 and the SSM-attention hybrids, framed around the fixed-state memory trade and its copying-task counterevidence.
 - [swa-foundations](swa-foundations/) — Sliding-window attention: foundations. Sliding-window attention (SWA) restricts each query to a structured set of nearby keys. The restriction can be causal, noncausal, symmetric, dilated, or aligned to the bottom-right of a rectangular query/key matrix.
 - [swa-systems](swa-systems/) — Sliding-window attention: systems and evaluation. Systems and evaluation for sliding-window attention: fused kernels, backend constraints, cache behavior, and the four mechanisms behind a typical serving claim.
 - [synthetic-persona-pretraining](synthetic-persona-pretraining/) — Synthetic Persona Pretraining (SPP): alignment from token zero. SPP treats a persona as a persistent pattern in the data-generating process rather than something created only during post-training.
