@@ -95,6 +95,12 @@ Content is added incrementally. Current topic folders include:
 - [Sequence length curriculum](sequence-length-curriculum/) -- staged growth of the training window, with reported stage budgets and short-context retention caveats.
 - [Warmup-Stable-Decay schedule](wsd-schedule/) -- the WSD learning-rate schedule, decay-phase design, branching and reuse, and reported evidence.
 - [FlashAttention and its training backward pass](flash-attention-training-backward/) -- IO-aware exact attention, what the backward pass saves and recomputes, the FlashAttention-1/2/3 progression, and pitfalls.
+- [Preference optimization](preference-optimization/) -- reward models, PPO-based RLHF, DPO and its variants, self-play methods, and RLAIF, with the PPO-versus-DPO evidence and length-bias caveats.
+- [RLVR and GRPO](rlvr-grpo/) -- verifiable-reward RL and GRPO-style reasoning RL: policy-gradient variants, process reward models and verifiers, test-time compute, and the sharpening-versus-expansion debate.
+- [Speculative decoding](speculative-decoding/) -- draft-verify decoding with draft models, self-speculative and n-gram methods, Medusa, EAGLE, tree attention, lookahead, and native speculative architectures.
+- [Knowledge distillation](knowledge-distillation/) -- training-time logit, feature, sequence, on-policy, reasoning, self-distillation, and pretraining logit distillation, with divergence and recovery caveats.
+- [Pruning and sparsity](pruning-sparsity/) -- SparseGPT, Wanda, structured pruning, Minitron-style distillation recovery, sparse-to-sparse training, and 2:4 hardware sparsity.
+- [Scaling laws](scaling-laws/) -- Chinchilla compute-optimal scaling, data-constrained and overtraining regimes, inference-optimal allocation, MoE and hyperparameter scaling, and broken scaling laws.
 
 Each topic folder includes a README and PROVENANCE with source/version/license details and contribution-rights statements.  
 
