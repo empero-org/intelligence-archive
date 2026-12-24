@@ -29,6 +29,7 @@ intelligence-archive/
 ├── dosapp/
 ├── energy-based-fine-tuning/
 ├── factor-engram/
+├── flash-attention-training-backward/
 ├── galaxy-lm/
 │   ├── cuda/
 │   ├── include/
@@ -99,10 +100,12 @@ intelligence-archive/
 ├── residual-foundations/
 ├── residual-stream-expansion/
 ├── rl-task-generation/
+├── rope-and-context-extension/
 ├── rwkv/
 │   └── examples/
 ├── sadl/
 │   └── examples/
+├── sequence-length-curriculum/
 ├── serving-economics/
 ├── sparks-weight-space-programming/
 ├── sparse-attention/
@@ -117,6 +120,7 @@ intelligence-archive/
 ├── weight-averaging-mechanisms/
 ├── weight-space-linear-programming/
 ├── weightspacebench/
+├── wsd-schedule/
 └── yoco/
     └── examples/
 ```
@@ -142,6 +146,7 @@ Each entry gives the folder's own title and a one- or two-sentence summary drawn
 - [dosapp](dosapp/) — DoSA++: one-query, one-scan sparse attention. DoSA++ is a training-free approximate indexer for DeepSeek Sparse Attention (DSA). It folds multi-head indexer scoring into a single screening direction using head-activation frequencies estimated from high-scoring…
 - [energy-based-fine-tuning](energy-based-fine-tuning/) — Energy-Based Fine-Tuning (EBFT). Here, EBFT means Energy-Based Fine-Tuning as introduced by Samy Jelassi et al., Matching Features, Not Tokens: Energy-Based Fine-Tuning of Language Models (arXiv:2603.12248v2, 16 March 2026).
 - [factor-engram](factor-engram/) — FactorEngram: Factorized N-gram Memory with Basis-Level Gating. FactorEngram uses direct unigram lookup and hashed bigram/trigram lookup to retrieve coefficients over a shared learned dictionary.
+- [flash-attention-training-backward](flash-attention-training-backward/) -- FlashAttention and Its Training Backward Pass. Original coverage of IO-aware exact attention and its training backward pass: what is saved and recomputed, the FlashAttention-1/2/3 progression, and implementation pitfalls.
 - [galaxy-lm](galaxy-lm/) — Galaxy-LM — Native CUDA 8 GB VRAM Looped + Sparse-Grid Language Model. An original C/C++ and CUDA research implementation combining Local+Global attention, all-layer looping, per-layer INT8 sparse grids, and a compact 8 GB VRAM training stack.
 - [generative-diffusion](generative-diffusion/) — Generative image models and diffusion. A generative image system is not one algorithm with many synonymous names. Its training target, noise or probability path, representation space, network backbone, sampler, and conditioning mechanism can be chosen…
 - [inference-systems](inference-systems/) — Inference systems — scheduling, KV cache, and decoding. Continuous, or iteration-level, batching rebuilds the active batch after each forward pass and admits requests as capacity becomes available.
@@ -185,8 +190,10 @@ Each entry gives the folder's own title and a one- or two-sentence summary drawn
 - [residual-foundations](residual-foundations/) — Residual-stream foundations. This note separates ideas that are often compressed into the phrase “residual networks.” A residual connection is an architectural update rule; a residual stream is the activation state carried between computations.
 - [residual-stream-expansion](residual-stream-expansion/) -- Residual stream expansion in practice: mHC, Block AttnRes, Gated Residuals, and embedding skip connections. A common-setup comparison of mHC-lite, Block AttnRes, and Gated Residuals from 300M to 6B parameters, with measured training and inference overhead, learning-rate sensitivity, and Embedding Skip Connections (ESC).
 - [rl-task-generation](rl-task-generation/) — RL Task Generation. Verifiable-reward RL and synthetic task generation, with non-verifiable Self-Instruct and Self-Rewarding methods separated out.
+- [rope-and-context-extension](rope-and-context-extension/) -- RoPE and Context Extension. Original coverage of rotary position embeddings and the methods that extend a RoPE model's context window: position interpolation, frequency scaling, base-frequency increase, searched per-dimension rescaling, and staged extension, with reported evidence and implementation pitfalls.
 - [rwkv](rwkv/) — RWKV: time mixing, recurrent state, kernels, and evaluation. RWKV is a family of recurrent token mixers, not one interchangeable equation. RWKV-4 maintains normalized channel-wise numerator and denominator statistics.
 - [sadl](sadl/) — SADL — Supply And Demand Loss for JEPA representation collapse. Supply And Demand Loss for JEPA representation collapse: equations and selected algebraic properties are distinguished from author-reported experimental results.
+- [sequence-length-curriculum](sequence-length-curriculum/) -- Sequence Length Curriculum. Original coverage of staged growth of the training sequence length: reported stage budgets, design knobs, and pitfalls for keeping short-context quality.
 - [serving-economics](serving-economics/) — Serving economics — cost, goodput, pricing, and offload. Serving cost, goodput, pricing, and offload: how API prices, token accounting, and hardware utilization translate into per-request economics.
 - [sparks-weight-space-programming](sparks-weight-space-programming/) — Sparks of Weight-Space Programming. The experiments cover reading a network’s task or language, editing a failing network, writing networks from scratch, constructing a 1.5M-weight Go network, detecting sycophancy, and improving mathematical reasoning.
 - [sparse-attention](sparse-attention/) — Sparse attention families. Compares sparse-attention designs by what support each query reads, how that support is chosen, and what state remains in the cache — NSA, DSA, CSA/CSA2, MSA/MSA2, HySparse, HISA, MInference, and more.
@@ -200,6 +207,7 @@ Each entry gives the folder's own title and a one- or two-sentence summary drawn
 - [weight-averaging-mechanisms](weight-averaging-mechanisms/) — Why weight averaging works—and when it fails. Why checkpoint averaging helps and when it silently hurts: variance reduction, high-curvature oscillation suppression, rank-1 trajectory geometry, reconstruction limits, and failure modes.
 - [weight-space-linear-programming](weight-space-linear-programming/) — Weight-Space Linear Programming. The project starts from a rank-one edit `ΔW = u vᵀ` in a language model’s MLP `down_proj` matrices.
 - [weightspacebench](weightspacebench/) — WeightSpaceBench: benchmark design and validation gaps. WeightSpaceBench v0.2 defines three suites—WSB-LM, WSB-Backdoor, and WSB-Vision—with 15 tracks and 128 unique tasks.
+- [wsd-schedule](wsd-schedule/) -- Warmup-Stable-Decay (WSD) Learning-Rate Schedule. Original coverage of the Warmup-Stable-Decay learning-rate schedule: the formula, reported evidence, decay-phase design, branching and reuse, and pitfalls.
 - [yoco](yoco/) — YOCO and cross-layer KV-cache sharing. YOCO (You Only Cache Once) and cross-layer KV-cache sharing: decoder-decoder architectures that split a Transformer and cache cross-layer state once.
 
 ## Pretrain-index pillars
