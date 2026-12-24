@@ -227,4 +227,5 @@ The `pretrain-index/` mirror holds curated technique entries grouped by pillar. 
 
 - [README.md](README.md) — archive purpose, license, and contribution overview.
 - [SKILL.md](SKILL.md) — agent workflow for researching and browsing the archive.
+- [CONCEPTS.md](CONCEPTS.md) -- cross-topic concept graph linking theme clusters, README cross-references, multi-home concepts, and pretrain-index edges.
 - [LICENSE](LICENSE) — MITNC-1.0 license text.
