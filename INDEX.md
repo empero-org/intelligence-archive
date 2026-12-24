@@ -17,6 +17,7 @@ intelligence-archive/
 ├── activation-steering/
 ├── agentic-environments/
 ├── block-attention-res/
+├── block-recurrent-fbt/
 ├── byte-level/
 ├── chorus-ple-ngram-memory/
 ├── classic-energy-based-models/
@@ -129,6 +130,7 @@ Each entry gives the folder's own title and a one- or two-sentence summary drawn
 - [activation-steering](activation-steering/) — Activation Steering — Pain Axis and Related Methods. Here, activation steering means adding or modifying a direction in a model's residual stream. It is not the same as single-neuron gating or other neuron-specific interventions.
 - [agentic-environments](agentic-environments/) — Agentic Environments. Covers SWE-bench, SWE-Gym, SWE-smith, WebArena, OSWorld, and AgentBench, with attention to verifiable rewards and environment construction.
 - [block-attention-res](block-attention-res/) — Block Attention Residuals and ResFormer. This note compares two different ideas that are easy to conflate: attention over earlier states across network depth, and residual connections inside a Transformer's value pathway.
+- [block-recurrent-fbt](block-recurrent-fbt/) -- Block Recurrent Full-Bandwidth Transformer (Block FBT). Block-level latent recurrence for full-bandwidth transformers that allows one forward pass to verify a block of speculative drafts, with reported accuracy, speed, drafter-dependence, and scale caveats.
 - [byte-level](byte-level/) — Byte-level models: reading bytes instead of subwords. An original family map of tokenizer-free language models: byte-level BPE, isotropic character models, fixed and dynamic patching, and learned chunking, plus bits-per-byte evaluation pitfalls and the SuperBPE counterpoint.
 - [chorus-ple-ngram-memory](chorus-ple-ngram-memory/) — Chorus-PLE and n-gram memory embeddings: a critical comparison. An original critical comparison of Chorus-PLE and related n-gram/memory-embedding methods, separating reported claims from source-verified behavior.
 - [classic-energy-based-models](classic-energy-based-models/) — Classic energy-based models for language. Classic sequence-level EBMs assign an energy to a whole sequence or candidate text and may be trained with contrastive or noise-contrastive estimation and sampled with MCMC, Langevin dynamics, or importance sampling.
