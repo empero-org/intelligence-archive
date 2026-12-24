@@ -2,13 +2,13 @@
 
 - Contributor and account mapping: this note is authored within the Intelligence Archive swarm (Hermes `ia-writer` stage) under the swarm maintainer's authorization. The maintainer, who is the author of record for this repository's prior notes (including `dense-to-moe`), is recorded there as `CroudGoat` on GitHub and `CloudGoat` on Hugging Face, the same person. The final pull-request author account is confirmed at submission time by the maintainer; this file records the maintainer as the authorizing party.
 - Material contributed here: an original synthesis note (`README.md` and this file), contributed under this repository's MITNC-1.0 license. That license covers these notes only; it does not clear or relicense any third-party paper, dataset, model, or code.
-- Boundary with existing archive material, checked 2026-12-20 against commit 21aa420: no `preference-optimization`, `rlhf`, `dpo`, `ppo`, or `reward-modeling` folder exists, and no mirrored `pretrain-index` entry covers preference optimization. The note states its boundary against the separate `rlvr-grpo` topic (RLVR, GRPO, and reasoning RL), [pivotrl](../pivotrl/README.md) (agentic RL), [rl-task-generation](../rl-task-generation/README.md) (verifiable-reward RL and synthetic task generation), [energy-based-fine-tuning](../energy-based-fine-tuning/README.md) (EBFT), [refusal-removal-methods](../refusal-removal-methods/README.md) (refusal editing), [agentic-environments](../agentic-environments/README.md), [latent-feedback](../latent-feedback/README.md), and [classic-energy-based-models](../classic-energy-based-models/README.md). It does not re-collect or re-argue their sources.
+- Boundary with existing archive material, checked 2026-12-24 against commit 21aa420: no `preference-optimization`, `rlhf`, `dpo`, `ppo`, or `reward-modeling` folder exists, and no mirrored `pretrain-index` entry covers preference optimization. The note states its boundary against the separate `rlvr-grpo` topic (RLVR, GRPO, and reasoning RL), [pivotrl](../pivotrl/README.md) (agentic RL), [rl-task-generation](../rl-task-generation/README.md) (verifiable-reward RL and synthetic task generation), [energy-based-fine-tuning](../energy-based-fine-tuning/README.md) (EBFT), [refusal-removal-methods](../refusal-removal-methods/README.md) (refusal editing), [agentic-environments](../agentic-environments/README.md), [latent-feedback](../latent-feedback/README.md), and [classic-energy-based-models](../classic-energy-based-models/README.md). It does not re-collect or re-argue their sources.
 
 ## Literature cited by exact arXiv identifier and version
 
-All versions and license links were retrieved from the arXiv abstract pages on 2026-12-20. License terms are as displayed on those pages; arXiv open access is not treated as a reuse license.
+All versions and license links were retrieved from the arXiv abstract pages on 2026-12-24. License terms are as displayed on those pages; arXiv open access is not treated as a reuse license.
 
-| arXiv id and version | Short name | arXiv license displayed on 2026-12-20 |
+| arXiv id and version | Short name | arXiv license displayed on 2026-12-24 |
 | --- | --- | --- |
 | 1706.03741v4 | Deep Reinforcement Learning from Human Preferences | arXiv nonexclusive-distrib 1.0 |
 | 1707.06347v2 | PPO | arXiv nonexclusive-distrib 1.0 |
@@ -66,15 +66,15 @@ Verification depth: arXiv abstracts and metadata were retrieved for all 32 paper
 
 - No cited result was independently replicated for this note.
 - Many claims rest on abstracts only; full texts were keyword-checked for eleven papers as recorded above, not read line by line.
-- arXiv versions and license links are point-in-time records from 2026-12-20; later versions may change content or license.
+- arXiv versions and license links are point-in-time records from 2026-12-24; later versions may change content or license.
 - Cross-paper comparisons differ in base model, preference data, tuning budget, sampling policy, and evaluation suite, so algorithm rankings are not isolated.
 - The PPO-versus-DPO disagreement and the relative ranking of DPO variants remain unresolved in this collection.
 - Evaluation metrics such as AlpacaEval 2, MT-Bench, Arena-Hard, and Chatbot Arena were not re-run; their biases are reported as described by the cited papers.
 
 ## Contribution rights and reuse
 
-- **Maintainer authorization (2026-12-20):** this submission is authorized by its author, the Intelligence Archive swarm maintainer, the archive operator recorded in this repository's `dense-to-moe` note as `CroudGoat` on GitHub and `CloudGoat` on Hugging Face (the same person), for contribution under the archive's MITNC-1.0 license. The note's prose was drafted by the swarm's writer stage under that maintainer's authorization.
+- **Maintainer authorization (2026-12-24):** this submission is authorized by its author, the Intelligence Archive swarm maintainer, the archive operator recorded in this repository's `dense-to-moe` note as `CroudGoat` on GitHub and `CloudGoat` on Hugging Face (the same person), for contribution under the archive's MITNC-1.0 license. The note's prose was drafted by the swarm's writer stage under that maintainer's authorization.
 - **Scope:** this contribution is original prose (`README.md`, this file) written by the author. No upstream source code, datasets, weights, checkpoints, or model artifacts are vendored; papers are linked, not redistributed here.
-- **Upstream rights:** linked papers and datasets remain under their original licenses and are not relicensed by MITNC-1.0. arXiv open access is not treated as a reuse license. Per-paper license metadata is recorded above as displayed on arXiv on 2026-12-20, not as a legal clearance.
+- **Upstream rights:** linked papers and datasets remain under their original licenses and are not relicensed by MITNC-1.0. arXiv open access is not treated as a reuse license. Per-paper license metadata is recorded above as displayed on arXiv on 2026-12-24, not as a legal clearance.
 - **Attribution:** preserve the source links, version pins, and license notices in this file and in the linked upstream materials.
 - **Verification limits:** cited numbers are the original authors' reported results under differing conditions, not independently replicated; many claims rest on abstracts only; the PPO-versus-DPO comparison and DPO-variant rankings are cross-study comparisons. These limits are stated in the README and above rather than hidden.

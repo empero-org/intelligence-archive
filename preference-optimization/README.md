@@ -1,6 +1,6 @@
 # Preference Optimization: reward models, PPO-based RLHF, and direct preference methods
 
-*Original synthesis for the Intelligence Archive, 2026-12-20. No upstream code, weights, datasets, or model artifacts are vendored; papers are linked, not redistributed. See `PROVENANCE.md` for sources, licenses, and verification limits.*
+*Original synthesis for the Intelligence Archive, 2026-12-24. No upstream code, weights, datasets, or model artifacts are vendored; papers are linked, not redistributed. See `PROVENANCE.md` for sources, licenses, and verification limits.*
 
 Preference optimization is the post-training stage that adjusts a pretrained or supervised-fine-tuned language model so that its outputs match preferences over responses. The canonical pipeline learns a scalar reward model from pairwise comparisons and optimizes the policy against it with online reinforcement learning, usually PPO with a KL penalty to a reference policy. A second family skips the explicit reward model and the sampling loop, fitting the policy directly to preference pairs with a classification-style loss, as in DPO and its variants. This note maps both families, the reward-model and AI-feedback infrastructure they depend on, and the evaluation choices that decide whether a reported win is real.
 
@@ -8,7 +8,7 @@ The central proposition is that the choice between reward-model RL and direct pr
 
 ## Boundary with existing archive material
 
-Checked 2026-12-20 against the repository at commit 21aa420. No folder named `preference-optimization`, `rlhf`, `dpo`, `ppo`, or `reward-modeling` exists, and no mirrored `pretrain-index` entry covers preference optimization. The nearest archive topics are stated here and not re-argued:
+Checked 2026-12-24 against the repository at commit 21aa420. No folder named `preference-optimization`, `rlhf`, `dpo`, `ppo`, or `reward-modeling` exists, and no mirrored `pretrain-index` entry covers preference optimization. The nearest archive topics are stated here and not re-argued:
 
 - The separate `rlvr-grpo` topic covers RL with verifiable rewards, GRPO, and reasoning RL; this note stops at learned preference rewards and does not cover verifiable-reward reasoning RL.
 - [pivotrl](../pivotrl/README.md) covers turn-level agentic RL from SFT trajectories with verifier rewards; this note does not cover agentic RL.
