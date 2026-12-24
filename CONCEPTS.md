@@ -4,8 +4,8 @@ A root-level concept graph for the Intelligence Archive. It connects the top-lev
 
 ## Snapshot, sources, and evidence convention
 
-- Snapshot commit: `0488667f48c5c6d14471e6ca7df9cff2c9188886`.
-- Scope verified at that snapshot: 75 top-level topic folders, 75 topic README files, 268 mirrored technique files, 1108 edge references.
+- Snapshot commit: `12b01d5dd2002881e4e809a292f4eaa1f29c214f`.
+- Scope verified at that snapshot: 76 top-level topic folders, 76 topic README files, 268 mirrored technique files, 1108 edge references.
 - Sources: root `INDEX.md`, `SKILL.md`, and `README.md`; every top-level `<topic>/README.md`; YAML frontmatter in `pretrain-index/` technique files (id, name, category, aliases, evidence_tier, and edges). `PROVENANCE.md` files are the place to verify source pins, licenses, and verification limits.
 - This file is derived from the repository snapshot and is meant to be regenerated from the same files when topics, README cross-references, technique entries, or edge frontmatter change. The generator script is kept outside the repository so the archive stays a content-only tree. Do not hand-edit counts or links; fix the source files and regenerate.
 - Evidence convention: frontmatter edges and README cross-references are source metadata and navigation aids, not verification of technical claims. An edge records that the source entry related two techniques; it does not establish that either technique works, that a claim is reproduced, or that a target is included in this mirror. Check the technique's `evidence_tier`, its observations, and the relevant `PROVENANCE.md` before relying on a number or claim.
@@ -51,6 +51,7 @@ Every top-level topic folder appears once, grouped by research theme. Each link 
 - [mudd-family](mudd-family/) - Explains MUDD and MUDDFormer residual connections and resolves acronym and name confusion.
 - [yoco](yoco/) - Decoder-decoder cross-layer KV-cache sharing via YOCO and Cross-Layer Attention.
 - [latent-feedback](latent-feedback/) - Architecture and training family that feeds continuous hidden states into later positions.
+- [block-recurrent-fbt](block-recurrent-fbt/) - Block-level latent recurrence for full-bandwidth transformers that enables native speculative decoding.
 - [linear-attention-foundations](linear-attention-foundations/) - Kernelized linear attention and recurrent associative memory foundations, including gated and delta-rule forms.
 - [linear-attention-fla-gdn](linear-attention-fla-gdn/) - Maps FlashLinearAttention, DeltaNet, Gated Delta Networks, and related kernels.
 - [linear-attention-evaluation](linear-attention-evaluation/) - Evaluates linear-attention variants on scaling, serving, and end-to-end cost evidence.
@@ -141,6 +142,7 @@ For each topic folder, this map lists sibling topics its README references and p
 - [activation-steering](activation-steering/) - siblings: none; technique ids: none
 - [agentic-environments](agentic-environments/) - siblings: [pretraining-data-sanitization](pretraining-data-sanitization/), [rl-task-generation](rl-task-generation/); technique ids: none
 - [block-attention-res](block-attention-res/) - siblings: none; technique ids: none
+- [block-recurrent-fbt](block-recurrent-fbt/) - siblings: [inference-systems](inference-systems/), [latent-feedback](latent-feedback/), [looped-transformers](looped-transformers/); technique ids: none
 - [byte-level](byte-level/) - siblings: [galaxy-lm](galaxy-lm/), [pretrain-index](pretrain-index/); technique ids: [byte-latent-and-dynamic-patching](pretrain-index/data/tokenization/byte-latent-and-dynamic-patching.md)
 - [chorus-ple-ngram-memory](chorus-ple-ngram-memory/) - siblings: none; technique ids: none
 - [classic-energy-based-models](classic-energy-based-models/) - siblings: [energy-based-fine-tuning](energy-based-fine-tuning/); technique ids: none
@@ -162,7 +164,7 @@ For each topic folder, this map lists sibling topics its README references and p
 - [kernel-profiling-debugging](kernel-profiling-debugging/) - siblings: none; technique ids: none
 - [language-model-training](language-model-training/) - siblings: [optimization](optimization/); technique ids: none
 - [large-scale-moe](large-scale-moe/) - siblings: [inference-systems](inference-systems/), [quantization](quantization/), [serving-economics](serving-economics/); technique ids: none
-- [latent-feedback](latent-feedback/) - siblings: [activation-steering](activation-steering/), [energy-based-fine-tuning](energy-based-fine-tuning/), [inference-systems](inference-systems/); technique ids: none
+- [latent-feedback](latent-feedback/) - siblings: [activation-steering](activation-steering/), [block-recurrent-fbt](block-recurrent-fbt/), [energy-based-fine-tuning](energy-based-fine-tuning/), [inference-systems](inference-systems/); technique ids: none
 - [linear-attention-evaluation](linear-attention-evaluation/) - siblings: none; technique ids: none
 - [linear-attention-fla-gdn](linear-attention-fla-gdn/) - siblings: none; technique ids: none
 - [linear-attention-foundations](linear-attention-foundations/) - siblings: none; technique ids: none
@@ -219,7 +221,7 @@ A concept is listed when a mirrored technique's `id`, `name`, or alias matches a
 Listed concepts: 58 (54 with a mirrored technique file, 4 unmirrored ids cited only by id).
 
 - [Action-Free Video JEPA & Latent World Planning (V-JEPA / V-JEPA 2 / V-JEPA 2.1)](pretrain-index/multimodal/video-world-models/v-jepa-2-latent-video-world-models.md) (`v-jepa-2-latent-video-world-models`) - matched as `V-JEPA`, `V-JEPA 2`, `V-JEPA 2-AC`, `V-JEPA 2.1`; topics: [jepa](jepa/)
-- [AdamW (Decoupled Weight Decay)](pretrain-index/optimization/optimizers/adamw-decoupled.md) (`adamw-decoupled`) - matched as `AdamW`; topics: [diloco-family](diloco-family/), [jepa](jepa/), [local-sgd-theory](local-sgd-theory/), [merging-distributed-aggregation](merging-distributed-aggregation/), [mhar-msar](mhar-msar/), [mudd-family](mudd-family/), [muonh-muonc](muonh-muonc/), [optimization](optimization/), [pretraining-checkpoint-merging](pretraining-checkpoint-merging/), [residual-stream-expansion](residual-stream-expansion/), [vision-foundations](vision-foundations/), [weight-averaging-mechanisms](weight-averaging-mechanisms/)
+- [AdamW (Decoupled Weight Decay)](pretrain-index/optimization/optimizers/adamw-decoupled.md) (`adamw-decoupled`) - matched as `AdamW`; topics: [block-recurrent-fbt](block-recurrent-fbt/), [diloco-family](diloco-family/), [jepa](jepa/), [local-sgd-theory](local-sgd-theory/), [merging-distributed-aggregation](merging-distributed-aggregation/), [mhar-msar](mhar-msar/), [mudd-family](mudd-family/), [muonh-muonc](muonh-muonc/), [optimization](optimization/), [pretraining-checkpoint-merging](pretraining-checkpoint-merging/), [residual-stream-expansion](residual-stream-expansion/), [vision-foundations](vision-foundations/), [weight-averaging-mechanisms](weight-averaging-mechanisms/)
 - [Automated Data Mixture Optimization (DoReMi & RegMix)](pretrain-index/data/data-mixing-curriculum/automated-domain-mixing-doremi-regmix.md) (`automated-domain-mixing-doremi-regmix`) - matched as `DoReMi`, `RegMix`; topics: [merging-pretraining-runs](merging-pretraining-runs/), [pretraining-data-mixing](pretraining-data-mixing/)
 - [Branch-Train-Merge (BTM) & Branch-Train-MiX (BTX) Parallel Expert Pre-training](pretrain-index/scaling/model-growth-transfer/branch-train-merge-and-mix.md) (`branch-train-merge-and-mix`) - matched as `BTX`, `Branch-Train-MiX`; topics: [dense-to-moe](dense-to-moe/)
 - [Byte-Level BPE, Pre-Tokenization Regex & Vocabulary Scaling Laws](pretrain-index/data/tokenization/bpe-and-vocab-scaling.md) (`bpe-and-vocab-scaling`) - matched as `BPE`; topics: [block-attention-res](block-attention-res/), [byte-level](byte-level/), [optimization](optimization/)
@@ -257,7 +259,7 @@ Listed concepts: 58 (54 with a mirrored technique file, 4 unmirrored ids cited o
 - [Mid-Training / Annealing Stage (High-Quality Data Shift During LR Cooldown)](pretrain-index/data/data-mixing-curriculum/mid-training-annealing-cooldown.md) (`mid-training-annealing-cooldown`) - matched as `Annealing`; topics: [merging-pretraining-runs](merging-pretraining-runs/), [pretraining-checkpoint-merging](pretraining-checkpoint-merging/), [weight-averaging-mechanisms](weight-averaging-mechanisms/)
 - [Multi-Head Attention Residuals (MHAR)](pretrain-index/architecture/residual-normalization/multi-head-attention-residuals-mhar.md) (`multi-head-attention-residuals-mhar`) - matched as `MHAR`, `Multi-Head Attention Residuals`, `multi-head-attention-residuals-mhar`; topics: [mhar-msar](mhar-msar/), [residual-stream-expansion](residual-stream-expansion/)
 - [Multi-Head Latent Attention (MLA) with Decoupled RoPE](pretrain-index/architecture/attention-mechanisms/multi-head-latent-attention.md) (`multi-head-latent-attention`) - matched as `MLA`; topics: [inference-systems](inference-systems/), [large-scale-moe](large-scale-moe/), [quantization](quantization/), [serving-economics](serving-economics/), [sparse-attention](sparse-attention/), [yoco](yoco/)
-- [Multi-Token Prediction (MTP) Pre-training Objective](pretrain-index/optimization/objectives-losses/multi-token-prediction.md) (`multi-token-prediction`) - matched as `MTP`, `multi-token-prediction`; topics: [inference-systems](inference-systems/), [latent-feedback](latent-feedback/), [model-merging](model-merging/), [omegaloop](omegaloop/)
+- [Multi-Token Prediction (MTP) Pre-training Objective](pretrain-index/optimization/objectives-losses/multi-token-prediction.md) (`multi-token-prediction`) - matched as `DeepSeek-V3 MTP`, `MTP`, `multi-token-prediction`; topics: [block-recurrent-fbt](block-recurrent-fbt/), [inference-systems](inference-systems/), [latent-feedback](latent-feedback/), [model-merging](model-merging/), [omegaloop](omegaloop/)
 - [nGPT (Normalized Transformer on the Hypersphere)](pretrain-index/architecture/residual-normalization/ngpt-hyperspherical-transformer.md) (`ngpt-hyperspherical-transformer`) - matched as `nGPT`, `ngpt-hyperspherical-transformer`; topics: [residual-stream-expansion](residual-stream-expansion/)
 - [NoPE (No Positional Encoding) & Interleaved RoPE/NoPE (iRoPE)](pretrain-index/architecture/positional-encoding/nope-and-hybrid-irope.md) (`nope-and-hybrid-irope`) - matched as `NoPE`; topics: [mudd-family](mudd-family/)
 - [Norm-Free & Warmup-Free Initialization Lineage (Fixup, SmallInit, ReZero, T-Fixup, Admin)](pretrain-index/architecture/initialization-parametrization/fixup-rezero-and-smallinit.md) (`fixup-rezero-and-smallinit`) - matched as `Fixup`, `ReZero`; topics: [mhc-residual](mhc-residual/), [residual-foundations](residual-foundations/)
