@@ -91,6 +91,10 @@ Content is added incrementally. Current topic folders include:
 - [Synthetic Persona Pretraining (SPP)](synthetic-persona-pretraining/) — constitution-grounded pretraining reflections, persona binding, scaling, evaluation caveats, and artifact-rights notes.
 - [Byte-level models](byte-level/) — tokenizer-free family map across byte-level BPE, isotropic character models, and fixed, rule, entropy, or learned dynamic patching, with bits-per-byte evaluation guidance and cross-language length-bias caveats.
 - [State space models](state-space-models/) — canonical SSM line from HiPPO and S4 through S5, H3, Mamba/S6, Mamba-2/SSD, Mamba-3, and the Jamba and Zamba hybrids, with copying-task counterevidence and evidence limits.
+- [RoPE and context extension](rope-and-context-extension/) -- rotary position embeddings and the extension families (position interpolation, frequency scaling, base-frequency increases, LongRoPE, staged extension), with reported evidence and pitfalls.
+- [Sequence length curriculum](sequence-length-curriculum/) -- staged growth of the training window, with reported stage budgets and short-context retention caveats.
+- [Warmup-Stable-Decay schedule](wsd-schedule/) -- the WSD learning-rate schedule, decay-phase design, branching and reuse, and reported evidence.
+- [FlashAttention and its training backward pass](flash-attention-training-backward/) -- IO-aware exact attention, what the backward pass saves and recomputes, the FlashAttention-1/2/3 progression, and pitfalls.
 
 Each topic folder includes a README and PROVENANCE with source/version/license details and contribution-rights statements.  
 
