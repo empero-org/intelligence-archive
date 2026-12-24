@@ -44,6 +44,7 @@ intelligence-archive/
 ├── kernel-optimization/
 ├── kernel-profiling-debugging/
 │   └── examples/
+├── knowledge-distillation/
 ├── language-model-training/
 │   ├── nanogpt-slowrun/
 │   ├── nanogpt-speedrun/  (records.csv)
@@ -80,6 +81,7 @@ intelligence-archive/
 ├── omegaloop/
 ├── optimization/
 ├── pivotrl/
+├── preference-optimization/
 ├── pretrain-index/
 │   ├── architecture/  (8 categories)
 │   ├── data/  (3 categories)
@@ -92,6 +94,7 @@ intelligence-archive/
 ├── pretraining-checkpoint-merging/
 ├── pretraining-data-mixing/
 ├── pretraining-data-sanitization/
+├── pruning-sparsity/
 ├── quantization/
 ├── refusal-mechanisms/
 │   └── examples/
@@ -100,15 +103,18 @@ intelligence-archive/
 ├── residual-foundations/
 ├── residual-stream-expansion/
 ├── rl-task-generation/
+├── rlvr-grpo/
 ├── rope-and-context-extension/
 ├── rwkv/
 │   └── examples/
 ├── sadl/
 │   └── examples/
+├── scaling-laws/
 ├── sequence-length-curriculum/
 ├── serving-economics/
 ├── sparks-weight-space-programming/
 ├── sparse-attention/
+├── speculative-decoding/
 ├── state-space-models/
 ├── swa-foundations/
 ├── swa-systems/
@@ -134,7 +140,7 @@ Each entry gives the folder's own title and a one- or two-sentence summary drawn
 - [activation-steering](activation-steering/) — Activation Steering — Pain Axis and Related Methods. Here, activation steering means adding or modifying a direction in a model's residual stream. It is not the same as single-neuron gating or other neuron-specific interventions.
 - [agentic-environments](agentic-environments/) — Agentic Environments. Covers SWE-bench, SWE-Gym, SWE-smith, WebArena, OSWorld, and AgentBench, with attention to verifiable rewards and environment construction.
 - [block-attention-res](block-attention-res/) — Block Attention Residuals and ResFormer. This note compares two different ideas that are easy to conflate: attention over earlier states across network depth, and residual connections inside a Transformer's value pathway.
-- [block-recurrent-fbt](block-recurrent-fbt/) -- Block Recurrent Full-Bandwidth Transformer (Block FBT). Block-level latent recurrence for full-bandwidth transformers that allows one forward pass to verify a block of speculative drafts, with reported accuracy, speed, drafter-dependence, and scale caveats.
+- [block-recurrent-fbt](block-recurrent-fbt/) — Block Recurrent Full-Bandwidth Transformer (Block FBT). Block-level latent recurrence for full-bandwidth transformers that allows one forward pass to verify a block of speculative drafts, with reported accuracy, speed, drafter-dependence, and scale caveats.
 - [byte-level](byte-level/) — Byte-level models: reading bytes instead of subwords. An original family map of tokenizer-free language models: byte-level BPE, isotropic character models, fixed and dynamic patching, and learned chunking, plus bits-per-byte evaluation pitfalls and the SuperBPE counterpoint.
 - [chorus-ple-ngram-memory](chorus-ple-ngram-memory/) — Chorus-PLE and n-gram memory embeddings: a critical comparison. An original critical comparison of Chorus-PLE and related n-gram/memory-embedding methods, separating reported claims from source-verified behavior.
 - [classic-energy-based-models](classic-energy-based-models/) — Classic energy-based models for language. Classic sequence-level EBMs assign an energy to a whole sequence or candidate text and may be trained with contrastive or noise-contrastive estimation and sampled with MCMC, Langevin dynamics, or importance sampling.
@@ -146,7 +152,7 @@ Each entry gives the folder's own title and a one- or two-sentence summary drawn
 - [dosapp](dosapp/) — DoSA++: one-query, one-scan sparse attention. DoSA++ is a training-free approximate indexer for DeepSeek Sparse Attention (DSA). It folds multi-head indexer scoring into a single screening direction using head-activation frequencies estimated from high-scoring…
 - [energy-based-fine-tuning](energy-based-fine-tuning/) — Energy-Based Fine-Tuning (EBFT). Here, EBFT means Energy-Based Fine-Tuning as introduced by Samy Jelassi et al., Matching Features, Not Tokens: Energy-Based Fine-Tuning of Language Models (arXiv:2603.12248v2, 16 March 2026).
 - [factor-engram](factor-engram/) — FactorEngram: Factorized N-gram Memory with Basis-Level Gating. FactorEngram uses direct unigram lookup and hashed bigram/trigram lookup to retrieve coefficients over a shared learned dictionary.
-- [flash-attention-training-backward](flash-attention-training-backward/) -- FlashAttention and Its Training Backward Pass. Original coverage of IO-aware exact attention and its training backward pass: what is saved and recomputed, the FlashAttention-1/2/3 progression, and implementation pitfalls.
+- [flash-attention-training-backward](flash-attention-training-backward/) — FlashAttention and Its Training Backward Pass. Original coverage of IO-aware exact attention and its training backward pass: what is saved and recomputed, the FlashAttention-1/2/3 progression, and implementation pitfalls.
 - [galaxy-lm](galaxy-lm/) — Galaxy-LM — Native CUDA 8 GB VRAM Looped + Sparse-Grid Language Model. An original C/C++ and CUDA research implementation combining Local+Global attention, all-layer looping, per-layer INT8 sparse grids, and a compact 8 GB VRAM training stack.
 - [generative-diffusion](generative-diffusion/) — Generative image models and diffusion. A generative image system is not one algorithm with many synonymous names. Its training target, noise or probability path, representation space, network backbone, sampler, and conditioning mechanism can be chosen…
 - [inference-systems](inference-systems/) — Inference systems — scheduling, KV cache, and decoding. Continuous, or iteration-level, batching rebuilds the active batch after each forward pass and admits requests as capacity becomes available.
@@ -155,6 +161,7 @@ Each entry gives the folder's own title and a one- or two-sentence summary drawn
 - [kernel-benchmarking](kernel-benchmarking/) — Kernel benchmarking and reproducibility. A practical method for evaluating GPU and distributed kernels through explicit measurement contracts — implementation, input, correctness, environment, timing boundary, and statistics — so a speedup is only as general as its setup.
 - [kernel-optimization](kernel-optimization/) — Kernel optimization and compilation. This note connects memory movement, tile shape, compiler transformations, and quantized execution. It is an original synthesis of twelve primary-source entries, not a collection of upstream benchmarks.
 - [kernel-profiling-debugging](kernel-profiling-debugging/) — Kernel profiling and debugging. Original research guide connecting performance profiling with correctness debugging across PyTorch, NVIDIA profilers, compiler diagnostics, sanitizers, and race checks.
+- [knowledge-distillation](knowledge-distillation/) — Knowledge distillation for language models: logits, features, sequences, and on-policy training. Training-time knowledge distillation for language models: logit, feature, sequence, on-policy, reasoning, self-distillation, and pretraining logit distillation, with divergence and recovery caveats.
 - [language-model-training](language-model-training/) — Language Model Training Benchmarks. This umbrella groups benchmark definitions, fixed setups, records, and caveats for related language-model training experiments. It does not imply that the benchmarks have identical rules.
 - [large-scale-moe](large-scale-moe/) — Large-scale MoE serving — EP, MLA, parallelism, capacity, and interconnects. MoE serving at scale: expert parallelism, multi-head latent attention, parallelism and capacity trade-offs, memory accounting, and interconnect costs.
 - [latent-feedback](latent-feedback/) — Latent feedback for language models. Here latent feedback means feeding a continuous hidden state from one autoregressive position into the computation of a later position. It is an architecture, training, and serving family—not one standardized algorithm.
@@ -180,23 +187,28 @@ Each entry gives the folder's own title and a one- or two-sentence summary drawn
 - [omegaloop](omegaloop/) — OmegaLoop: scalable deep looping in language models. OmegaLoop builds on the prelude–core–coda looped architecture. The reported model is a 4.8B-parameter mixture-of-experts model with about 0.46B active parameters per token, pretrained on 100B tokens.
 - [optimization](optimization/) — Optimization: Muon, zeroth-order methods, and step-efficient training. This note treats optimization as one connected topic: orthogonalized first-order updates, forward-only gradient estimation, activation perturbation, and benchmarks that separate step efficiency from wall-clock…
 - [pivotrl](pivotrl/) — PivotRL: turn-level RL from SFT trajectories for agentic post-training. PivotRL addresses the compute/generalization tension in long-horizon agentic post-training. It extracts assistant turns from expert SFT trajectories, profiles them offline under a frozen reference policy, and retains…
+- [preference-optimization](preference-optimization/) — Preference Optimization: reward models, PPO-based RLHF, and direct preference methods. Post-training preference optimization: reward models, PPO-based RLHF, DPO and its variants, self-play methods, and RLAIF, with the PPO-versus-DPO evidence and length-bias caveats.
 - [pretrain-index](pretrain-index/) — Pretrain-index mirror. A curated mirror of 268 technique entries from Sudhendra/pretrain-index, organized by pillar with per-pillar provenance and exclusion records.
 - [pretraining-checkpoint-merging](pretraining-checkpoint-merging/) — Checkpoint merging during LLM pretraining: decay-free schedules, soups, and iterate averaging. This note is about merging checkpoints saved along a pretraining trajectory or during the stable phase of a single run.
 - [pretraining-data-mixing](pretraining-data-mixing/) — Pretraining Data Mixing. Limited to selecting pretraining-domain mixtures: DoReMi, Data Mixing Laws, RegMix, and SlimPajama-DC. Cleaning, deduplication, PII, toxicity, licensing, and contamination are covered in pretraining-data-sanitization.
 - [pretraining-data-sanitization](pretraining-data-sanitization/) — Pretraining Data Sanitization. Covers FineWeb, decontamination, PII, toxicity, licensing, and contamination; domain-mixture optimization lives separately in pretraining-data-mixing.
+- [pruning-sparsity](pruning-sparsity/) — Pruning and Sparsity: from magnitude pruning to SparseGPT, Wanda, structured pruning, and 2:4 hardware sparsity. Weight pruning and sparsity for language models: SparseGPT, Wanda, structured pruning, Minitron-style distillation recovery, sparse-to-sparse training, and 2:4 hardware sparsity.
 - [quantization](quantization/) — Quantization and precision for serving. A serving evaluation should record all three independently. FP8 can reduce stored weight bytes, but memory savings and throughput gains are separate measurements.
 - [refusal-mechanisms](refusal-mechanisms/) — Refusal Mechanisms and Limits. Surveys refusal behavior and its limits, labelling claims by evidence strength and distinguishing full-text verified findings from follow-up literature.
 - [refusal-removal-methods](refusal-removal-methods/) — Refusal-Removal Methods — Steering, Ablation, Orthogonalization, Tools, and Defenses. Refusal-removal techniques organized by runtime/reversible versus weight-level/permanent edits, covering steering, ablation, orthogonalization, tools, and defenses.
 - [residual-foundations](residual-foundations/) — Residual-stream foundations. This note separates ideas that are often compressed into the phrase “residual networks.” A residual connection is an architectural update rule; a residual stream is the activation state carried between computations.
-- [residual-stream-expansion](residual-stream-expansion/) -- Residual stream expansion in practice: mHC, Block AttnRes, Gated Residuals, and embedding skip connections. A common-setup comparison of mHC-lite, Block AttnRes, and Gated Residuals from 300M to 6B parameters, with measured training and inference overhead, learning-rate sensitivity, and Embedding Skip Connections (ESC).
+- [residual-stream-expansion](residual-stream-expansion/) — Residual stream expansion in practice: mHC, Block AttnRes, Gated Residuals, and embedding skip connections. A common-setup comparison of mHC-lite, Block AttnRes, and Gated Residuals from 300M to 6B parameters, with measured training and inference overhead, learning-rate sensitivity, and Embedding Skip Connections (ESC).
 - [rl-task-generation](rl-task-generation/) — RL Task Generation. Verifiable-reward RL and synthetic task generation, with non-verifiable Self-Instruct and Self-Rewarding methods separated out.
-- [rope-and-context-extension](rope-and-context-extension/) -- RoPE and Context Extension. Original coverage of rotary position embeddings and the methods that extend a RoPE model's context window: position interpolation, frequency scaling, base-frequency increase, searched per-dimension rescaling, and staged extension, with reported evidence and implementation pitfalls.
+- [rlvr-grpo](rlvr-grpo/) — RLVR and GRPO-style reasoning RL: verifiable rewards, policy-gradient variants, and test-time compute. RL with verifiable rewards and GRPO-style reasoning RL: policy-gradient variants, process reward models and verifiers, test-time compute, and the sharpening-versus-expansion debate.
+- [rope-and-context-extension](rope-and-context-extension/) — RoPE and Context Extension. Original coverage of rotary position embeddings and the methods that extend a RoPE model's context window: position interpolation, frequency scaling, base-frequency increase, searched per-dimension rescaling, and staged extension, with reported evidence and implementation pitfalls.
 - [rwkv](rwkv/) — RWKV: time mixing, recurrent state, kernels, and evaluation. RWKV is a family of recurrent token mixers, not one interchangeable equation. RWKV-4 maintains normalized channel-wise numerator and denominator statistics.
 - [sadl](sadl/) — SADL — Supply And Demand Loss for JEPA representation collapse. Supply And Demand Loss for JEPA representation collapse: equations and selected algebraic properties are distinguished from author-reported experimental results.
-- [sequence-length-curriculum](sequence-length-curriculum/) -- Sequence Length Curriculum. Original coverage of staged growth of the training sequence length: reported stage budgets, design knobs, and pitfalls for keeping short-context quality.
+- [scaling-laws](scaling-laws/) — Scaling Laws for Language Models: compute-optimal allocation, data limits, and where power laws break. Scaling laws for language models: Chinchilla compute-optimal scaling, data-constrained and overtraining regimes, inference-optimal allocation, MoE and hyperparameter scaling, and broken scaling laws.
+- [sequence-length-curriculum](sequence-length-curriculum/) — Sequence Length Curriculum. Original coverage of staged growth of the training sequence length: reported stage budgets, design knobs, and pitfalls for keeping short-context quality.
 - [serving-economics](serving-economics/) — Serving economics — cost, goodput, pricing, and offload. Serving cost, goodput, pricing, and offload: how API prices, token accounting, and hardware utilization translate into per-request economics.
 - [sparks-weight-space-programming](sparks-weight-space-programming/) — Sparks of Weight-Space Programming. The experiments cover reading a network’s task or language, editing a failing network, writing networks from scratch, constructing a 1.5M-weight Go network, detecting sycophancy, and improving mathematical reasoning.
 - [sparse-attention](sparse-attention/) — Sparse attention families. Compares sparse-attention designs by what support each query reads, how that support is chosen, and what state remains in the cache — NSA, DSA, CSA/CSA2, MSA/MSA2, HySparse, HISA, MInference, and more.
+- [speculative-decoding](speculative-decoding/) — Speculative decoding and inference acceleration: draft, verify, and native multi-token decoding. Draft-verify speculative decoding: draft models, self-speculative and n-gram methods, Medusa, EAGLE, tree attention, lookahead, and native speculative architectures, with acceptance-rate and speedup analysis.
 - [state-space-models](state-space-models/) — State Space Models: from HiPPO through Mamba-3 and the SSM–attention hybrids. An original synthesis of the canonical SSM line from HiPPO and S4 through Mamba-3 and the SSM-attention hybrids, framed around the fixed-state memory trade and its copying-task counterevidence.
 - [swa-foundations](swa-foundations/) — Sliding-window attention: foundations. Sliding-window attention (SWA) restricts each query to a structured set of nearby keys. The restriction can be causal, noncausal, symmetric, dilated, or aligned to the bottom-right of a rectangular query/key matrix.
 - [swa-systems](swa-systems/) — Sliding-window attention: systems and evaluation. Systems and evaluation for sliding-window attention: fused kernels, backend constraints, cache behavior, and the four mechanisms behind a typical serving claim.
@@ -207,7 +219,7 @@ Each entry gives the folder's own title and a one- or two-sentence summary drawn
 - [weight-averaging-mechanisms](weight-averaging-mechanisms/) — Why weight averaging works—and when it fails. Why checkpoint averaging helps and when it silently hurts: variance reduction, high-curvature oscillation suppression, rank-1 trajectory geometry, reconstruction limits, and failure modes.
 - [weight-space-linear-programming](weight-space-linear-programming/) — Weight-Space Linear Programming. The project starts from a rank-one edit `ΔW = u vᵀ` in a language model’s MLP `down_proj` matrices.
 - [weightspacebench](weightspacebench/) — WeightSpaceBench: benchmark design and validation gaps. WeightSpaceBench v0.2 defines three suites—WSB-LM, WSB-Backdoor, and WSB-Vision—with 15 tracks and 128 unique tasks.
-- [wsd-schedule](wsd-schedule/) -- Warmup-Stable-Decay (WSD) Learning-Rate Schedule. Original coverage of the Warmup-Stable-Decay learning-rate schedule: the formula, reported evidence, decay-phase design, branching and reuse, and pitfalls.
+- [wsd-schedule](wsd-schedule/) — Warmup-Stable-Decay (WSD) Learning-Rate Schedule. Original coverage of the Warmup-Stable-Decay learning-rate schedule: the formula, reported evidence, decay-phase design, branching and reuse, and pitfalls.
 - [yoco](yoco/) — YOCO and cross-layer KV-cache sharing. YOCO (You Only Cache Once) and cross-layer KV-cache sharing: decoder-decoder architectures that split a Transformer and cache cross-layer state once.
 
 ## Pretrain-index pillars
