@@ -94,6 +94,8 @@ The paper defines an exact-decoding quality ceiling and separates the quality ga
 
 These are the authors' results for their models and protocol. They do not establish a universal speedup, do not make an approximate stand-in equivalent to exact decoding, and do not verify support in a particular production engine.
 
+A later alphaXiv-only preprint, *Block Recurrent Full-Bandwidth Transformer* (Max Yu, Zheyang Xiong, and Xi Wang, 23 December 2026), takes a different route: it removes latent recurrence within a block so one forward pass can verify a block of drafts exactly, while keeping recurrence across blocks. See [Block Recurrent FBT](../block-recurrent-fbt/README.md) for the mechanism, reported results, and caveats.
+
 ## What the evidence does not establish
 
 - It does not establish a universal compute, data, or quality advantage. The scaling paper itself finds a regime where unique data is scarce relative to model size and the advantage does not apply as claimed.
