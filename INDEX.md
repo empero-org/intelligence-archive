@@ -96,6 +96,7 @@ intelligence-archive/
 ├── refusal-removal-methods/
 │   └── examples/
 ├── residual-foundations/
+├── residual-stream-expansion/
 ├── rl-task-generation/
 ├── rwkv/
 │   └── examples/
@@ -180,6 +181,7 @@ Each entry gives the folder's own title and a one- or two-sentence summary drawn
 - [refusal-mechanisms](refusal-mechanisms/) — Refusal Mechanisms and Limits. Surveys refusal behavior and its limits, labelling claims by evidence strength and distinguishing full-text verified findings from follow-up literature.
 - [refusal-removal-methods](refusal-removal-methods/) — Refusal-Removal Methods — Steering, Ablation, Orthogonalization, Tools, and Defenses. Refusal-removal techniques organized by runtime/reversible versus weight-level/permanent edits, covering steering, ablation, orthogonalization, tools, and defenses.
 - [residual-foundations](residual-foundations/) — Residual-stream foundations. This note separates ideas that are often compressed into the phrase “residual networks.” A residual connection is an architectural update rule; a residual stream is the activation state carried between computations.
+- [residual-stream-expansion](residual-stream-expansion/) -- Residual stream expansion in practice: mHC, Block AttnRes, Gated Residuals, and embedding skip connections. A common-setup comparison of mHC-lite, Block AttnRes, and Gated Residuals from 300M to 6B parameters, with measured training and inference overhead, learning-rate sensitivity, and Embedding Skip Connections (ESC).
 - [rl-task-generation](rl-task-generation/) — RL Task Generation. Verifiable-reward RL and synthetic task generation, with non-verifiable Self-Instruct and Self-Rewarding methods separated out.
 - [rwkv](rwkv/) — RWKV: time mixing, recurrent state, kernels, and evaluation. RWKV is a family of recurrent token mixers, not one interchangeable equation. RWKV-4 maintains normalized channel-wise numerator and denominator statistics.
 - [sadl](sadl/) — SADL — Supply And Demand Loss for JEPA representation collapse. Supply And Demand Loss for JEPA representation collapse: equations and selected algebraic properties are distinguished from author-reported experimental results.
