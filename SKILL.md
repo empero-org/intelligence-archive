@@ -23,7 +23,7 @@ Do not use this archive as a source of vendored upstream code, weights, datasets
 
 ## First-read workflow
 
-1. **Locate the topic.** Open [INDEX.md](INDEX.md) or list top-level directories. Topic folder names are kebab-case and usually match the method or subject (`diloco-family`, `sparse-attention`, `mech-interp-sae`, `pretraining-checkpoint-merging`).
+1. **Locate the topic.** Open [INDEX.md](INDEX.md) or list top-level directories. Topic folder names are kebab-case and usually match the method or subject (`diloco-family`, `sparse-attention`, `mech-interp-sae`, `pretraining-checkpoint-merging`). For cross-topic tracing by method name, alias, or technique id, start with [CONCEPTS.md](CONCEPTS.md): it groups topics by theme, maps README cross-references, lists multi-home concepts, and renders the pretrain-index edge graph.
 2. **Read the topic `README.md` in full or its opening sections.** Check the scope boundaries: sibling folders deliberately split related work (for example, EBFT versus classic EBMs, data mixing versus data sanitization, pretraining-trajectory merging versus cross-run merging, SWA foundations versus SWA systems).
 3. **Read `PROVENANCE.md` before relying on a number, pin, license, or reproduction claim.** It records exact commit hashes, arXiv versions, license distinctions, what was searched, and what was not verified.
 4. **Check the evidence label.** Notes use explicit conventions such as "author-reported", "abstract only", "not independently reproduced", or "source-verified". Do not promote such claims to independently confirmed results.
@@ -58,6 +58,7 @@ rg -n "commit|arXiv|license|CC BY|MIT|Apache" <topic>/PROVENANCE.md
 
 Tips:
 
+- For cross-topic lookup by method name or alias, search `CONCEPTS.md` first; its multi-home concept section links a technique file to every topic folder that mentions it, and its edge graph shows `requires`, `synergizes_with`, `conflicts_with`, and `evolved_from` relations.
 - Read a topic `README.md` first, then use `rg` inside that folder to jump to specific sections.
 - In `pretrain-index/`, entries are Markdown files with YAML frontmatter (`id`, `name`, `category`) and related-technique edges. Frontmatter edges may point to excluded or unmirrored entries; confirm the target file exists before following it.
 - Prefer relative links inside the archive. Absolute GitHub links in older notes may still work but relative paths are canonical.
@@ -108,6 +109,7 @@ Expected healthy output includes zero broken local links, zero local/draft hygie
 | Path | Purpose |
 |---|---|
 | `INDEX.md` | Tree view of all top-level topics with blurbs |
+| `CONCEPTS.md` | Cross-topic concept graph, multi-home concepts, and pretrain-index edge map |
 | `README.md` | Purpose, license overview, status list |
 | `LICENSE` | MITNC-1.0 text |
 | `<topic>/README.md` | Topic scope and synthesis |
