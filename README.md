@@ -101,6 +101,10 @@ Content is added incrementally. Current topic folders include:
 - [Knowledge distillation](knowledge-distillation/) -- training-time logit, feature, sequence, on-policy, reasoning, self-distillation, and pretraining logit distillation, with divergence and recovery caveats.
 - [Pruning and sparsity](pruning-sparsity/) -- SparseGPT, Wanda, structured pruning, Minitron-style distillation recovery, sparse-to-sparse training, and 2:4 hardware sparsity.
 - [Scaling laws](scaling-laws/) -- Chinchilla compute-optimal scaling, data-constrained and overtraining regimes, inference-optimal allocation, MoE and hyperparameter scaling, and broken scaling laws.
+- [Copy-Paste Language Models](copy-paste-language-models/) -- a lightweight copy head beside the LM head that attends over past tokens and marginalizes by token identity, with the gradient-bottleneck explanation and NanoGPT speedrun connection.
+- [lean-native](lean-native/) -- a formally verified optimizing compiler backend for Lean 4: LNIR0 IR, kernel-checked passes, the trusted base, the 16-bit split SIMD proof, and prototype-versus-main benchmark status.
+- [AI in neuro](ai-in-neuro/) -- frontier coding agents on systems-neuroscience analysis benchmarks: spike inference from calcium movies and 3D two-photon-to-EM neuron matching, with ablations, gates, and caveats.
+- [MMView](mmview/) -- multiview ensembles for multimodal tabular learning that mix fine-tuned LoRA views with frozen encoder layers to counter memorization, with MulTaBench results and compute-accuracy trade-offs.
 
 Each topic folder includes a README and PROVENANCE with source/version/license details and contribution-rights statements.  
 
