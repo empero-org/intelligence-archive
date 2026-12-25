@@ -196,7 +196,7 @@ Each entry gives the folder's own title and a one- or two-sentence summary drawn
 - [optimization](optimization/) — Optimization: Muon, zeroth-order methods, and step-efficient training. This note treats optimization as one connected topic: orthogonalized first-order updates, forward-only gradient estimation, activation perturbation, and benchmarks that separate step efficiency from wall-clock…
 - [pivotrl](pivotrl/) — PivotRL: turn-level RL from SFT trajectories for agentic post-training. PivotRL addresses the compute/generalization tension in long-horizon agentic post-training. It extracts assistant turns from expert SFT trajectories, profiles them offline under a frozen reference policy, and retains…
 - [preference-optimization](preference-optimization/) — Preference Optimization: reward models, PPO-based RLHF, and direct preference methods. Post-training preference optimization: reward models, PPO-based RLHF, DPO and its variants, self-play methods, and RLAIF, with the PPO-versus-DPO evidence and length-bias caveats.
-- [pretrain-index](pretrain-index/) — Pretrain-index mirror. A curated mirror of 268 technique entries from Sudhendra/pretrain-index, organized by pillar with per-pillar provenance and exclusion records.
+- [pretrain-index](pretrain-index/) — Pretrain-index mirror. A curated mirror of 284 technique entries from Sudhendra/pretrain-index, organized by pillar with per-pillar provenance and exclusion records.
 - [pretraining-checkpoint-merging](pretraining-checkpoint-merging/) — Checkpoint merging during LLM pretraining: decay-free schedules, soups, and iterate averaging. This note is about merging checkpoints saved along a pretraining trajectory or during the stable phase of a single run.
 - [pretraining-data-mixing](pretraining-data-mixing/) — Pretraining Data Mixing. Limited to selecting pretraining-domain mixtures: DoReMi, Data Mixing Laws, RegMix, and SlimPajama-DC. Cleaning, deduplication, PII, toxicity, licensing, and contamination are covered in pretraining-data-sanitization.
 - [pretraining-data-sanitization](pretraining-data-sanitization/) — Pretraining Data Sanitization. Covers FineWeb, decontamination, PII, toxicity, licensing, and contamination; domain-mixture optimization lives separately in pretraining-data-mixing.
@@ -236,15 +236,15 @@ The `pretrain-index/` mirror holds curated technique entries grouped by pillar. 
 
 | Pillar | Included | Excluded |
 |---|---:|---:|
-| [Architecture and attention](pretrain-index/architecture/) | 46 | 45 |
-| [Data, tokenization, and data mixing](pretrain-index/data/) | 29 | 4 |
+| [Architecture and attention](pretrain-index/architecture/) | 54 | 37 |
+| [Data, tokenization, and data mixing](pretrain-index/data/) | 31 | 2 |
 | [Evaluation and diagnostics](pretrain-index/evaluation/) | 9 | 0 |
 | [Multimodal techniques](pretrain-index/multimodal/) | 80 | 3 |
-| [Objectives and optimizers](pretrain-index/optimization/) | 41 | 14 |
+| [Objectives and optimizers](pretrain-index/optimization/) | 43 | 12 |
 | [Low-precision training](pretrain-index/precision/) | 14 | 3 |
-| [Scaling laws and model growth](pretrain-index/scaling/) | 18 | 8 |
-| [Systems and distributed training](pretrain-index/systems/) | 31 | 9 |
-| **Total** | **268** | **86** |
+| [Scaling laws and model growth](pretrain-index/scaling/) | 21 | 5 |
+| [Systems and distributed training](pretrain-index/systems/) | 32 | 8 |
+| **Total** | **284** | **70** |
 
 ## Navigating the archive
 
