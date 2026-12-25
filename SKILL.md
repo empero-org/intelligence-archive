@@ -32,7 +32,7 @@ Do not use this archive as a source of vendored upstream code, weights, datasets
 ### Nested indexes
 
 - `language-model-training/` is an umbrella for benchmark subfolders (`nanogpt-slowrun/`, `nanogpt-speedrun/`, `noise-no-backprop/`) with shared notices. It does not imply identical benchmark rules.
-- `pretrain-index/` mirrors 268 curated technique entries grouped into eight pillars (`architecture/`, `data/`, `evaluation/`, `multimodal/`, `optimization/`, `precision/`, `scaling/`, `systems/`), each with category subfolders and per-pillar `README.md`, `PROVENANCE.md`, and `NOTICE.md`. Excluded entries are listed there with reasons; do not assume the mirror is exhaustive.
+- `pretrain-index/` mirrors 284 curated technique entries grouped into eight pillars (`architecture/`, `data/`, `evaluation/`, `multimodal/`, `optimization/`, `precision/`, `scaling/`, `systems/`), each with category subfolders and per-pillar `README.md`, `PROVENANCE.md`, and `NOTICE.md`. Excluded entries are listed there with reasons; do not assume the mirror is exhaustive. Sixteen entries were re-included after a minimal local correction; each correction is recorded under `## Local corrections` in the pillar `PROVENANCE.md`, which is the place to check before relying on a corrected entry's pseudocode or evidence tier.
 - Some topics ship `examples/` with original small scripts; treat them as illustrative, not as upstream reproductions.
 
 ## Searching the archive
@@ -68,7 +68,7 @@ Tips:
 
 - **Original notes.** Archive prose is written for this repository, usually as a synthesis or secondary note. Where third-party sources are referenced, they are cited and pinned, not relicensed.
 - **Preserve distinctions.** Keep license differences, exact commit pins, paper versions, and author-reported versus reproduced status intact when quoting or summarizing.
-- **Do not vendor upstream artifacts.** That includes source code, prompts, datasets, weights, checkpoints, figures, logs, benchmark/canary tasks, and binaries. Inline pseudocode in `pretrain-index/` entries is source-mirrored text that was syntax-checked, not executed. Model or binary artifacts are disallowed by the structural checks.
+- **Do not vendor upstream artifacts.** That includes source code, prompts, datasets, weights, checkpoints, figures, logs, benchmark/canary tasks, and binaries. Inline pseudocode in `pretrain-index/` entries is source-mirrored text that was syntax-checked, not executed, except where a local correction is recorded in the pillar `PROVENANCE.md` and the corrected block was run. Model or binary artifacts are disallowed by the structural checks.
 - **No credential material.** Never add tokens, cookies, passwords, private keys, or personal data.
 - **License.** New archive content is provided under MITNC-1.0 (MIT plus a no-Anthropic restriction; see [LICENSE](LICENSE)). No third-party material is relicensed. When contributing, state the origin of any referenced material and why you have the right to contribute it.
 - **Validators are structural only.** Passing link, provenance, mirror, syntax, or curation checks does not certify factual accuracy or third-party rights.
@@ -82,7 +82,7 @@ Tips:
    - optional `NOTICE.md` / `THIRD_PARTY_NOTICES.md` when third-party terms need to be recorded;
    - optional original examples under `<topic>/examples/` (small, syntax-checked, no upstream copies).
 3. Keep new topic prose original. Quote sparingly and attribute precisely. Mark every empirical claim as author-reported unless this archive independently reproduced it.
-4. For `pretrain-index/` changes, do not hand-edit mirrored entries or add unmirrored ones. Mirror updates are governed by the source commit, manifest, and exclusion records, and must be revalidated against the source.
+4. For `pretrain-index/` changes, do not hand-edit mirrored entries or add unmirrored ones. Mirror updates are governed by the source commit, manifest, and exclusion records, and must be revalidated against the source. The one exception is a re-included entry whose exclusion defect was corrected locally: record the correction under `## Local corrections` in the pillar `PROVENANCE.md` and keep the source pin unchanged.
 5. Scan staged files for secrets and credentials, then inspect the staged diff:
 
 ```text
