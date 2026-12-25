@@ -2,9 +2,9 @@
 
 ## Scope
 
-This note is original coverage of the technique id `sequence-length-curriculum`, which the `pretrain-index` edge graph cites 11 times but which has no mirrored file. It covers staged growth of the training sequence length: what a stage changes, the reported evidence, design knobs, and pitfalls.
+This note is original coverage of the technique id `sequence-length-curriculum`, which the `pretrain-index` edge graph cites 11 times; the mirror entry was re-included after local correction. It covers staged growth of the training sequence length: what a stage changes, the reported evidence, design knobs, and pitfalls.
 
-Boundary with existing archive material, checked 2026-12-24: no `sequence-length-curriculum/` folder existed. The upstream entry with this id was excluded from the data mirror; the reason is recorded in `../pretrain-index/data/PROVENANCE.md` and is not reproduced here as content. Positional-encoding methods are covered in `../rope-and-context-extension/`, the decay-phase schedule in `../wsd-schedule/`, and the data side in `../pretraining-data-mixing/`. This note covers the staged-length schedule itself and links those notes.
+Boundary with existing archive material, checked 2026-12-24: no `sequence-length-curriculum/` folder existed. The upstream entry with this id was excluded from the data mirror and later re-included after local correction; the correction is recorded in `../pretrain-index/data/PROVENANCE.md` and is not reproduced here as content. Positional-encoding methods are covered in `../rope-and-context-extension/`, the decay-phase schedule in `../wsd-schedule/`, and the data side in `../pretraining-data-mixing/`. This note covers the staged-length schedule itself and links those notes.
 
 ## Primary sources and exact pins
 

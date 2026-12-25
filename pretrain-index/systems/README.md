@@ -7,11 +7,11 @@ This directory mirrors a curated subset of technique Markdown entries from [Sudh
 | Category | Assigned | Mirrored | Excluded |
 |---|---:|---:|---:|
 | `parallelism-communication` | 20 | 18 | 2 |
-| `memory-activation-kernels` | 11 | 7 | 4 |
+| `memory-activation-kernels` | 11 | 8 | 3 |
 | `fault-tolerance-ops` | 9 | 6 | 3 |
-| **Total** | **40** | **31** | **9** |
+| **Total** | **40** | **32** | **8** |
 
-**9 confirmed defective or rights-review entries are excluded.** See [PROVENANCE.md](PROVENANCE.md) for the reasons and complete inventory.
+**8 confirmed defective or rights-review entries are excluded.** One entry was re-included after local correction; see [PROVENANCE.md](PROVENANCE.md) for the reasons, the local corrections, and the complete inventory.
 
 Filenames and category paths are preserved for included entries under `pretrain-index/systems/<category>/<filename>`. Frontmatter edges are preserved as source metadata and may reference excluded or unmirrored techniques. Only the remaining technique Markdown and its inline/code-fence pseudocode are included. External papers, figures, datasets, weights, checkpoints, and external repository artifacts are not vendored.
 
@@ -21,7 +21,7 @@ The source repository dedicates its original content and code to **CC0 1.0 Unive
 
 ## Validation
 
-- Mirror integrity: **31/31** included files match after CRLF/LF normalization; **0 content discrepancies**.
-- Frontmatter: **31/31** included entries parsed with the required fields and matching IDs.
-- Fenced Python: **31** included blocks passed syntax compilation; the snippets were not executed.
+- Mirror integrity: **32/32** included files match after CRLF/LF normalization, with the one local correction recorded in PROVENANCE; **0 content discrepancies**.
+- Frontmatter: **32/32** included entries parsed with the required fields and matching IDs.
+- Fenced Python: **32** included blocks passed syntax compilation; the snippets were not executed.
 - The general archive validator is run by the maintainer; final combined results are recorded in the PR description. External citation targets and technical claims were not comprehensively network-validated.

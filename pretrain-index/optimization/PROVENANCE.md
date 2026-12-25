@@ -13,21 +13,21 @@
 - **Scope:** only the included technique Markdown files in the categories below were mirrored. Filenames and category paths are unchanged; excluded entries are listed below.
 - **Local review:** source inventory, Markdown/local-link checks, YAML frontmatter, fenced-Python syntax, and artifact scans were performed. No external paper, figure, dataset, weight, checkpoint, or external repository artifact was vendored.
 - **Rights basis:** this mirror relies on the pinned source repository's CC0 declaration for original content and code and its clean-room/independent-pseudocode methodology. Inline Python blocks are part of the CC0 Markdown entries and are illustrative pseudocode; they were syntax-checked, not executed. This is not independent certification of code referenced by external citations or of third-party licenses.
-- **Exclusions:** 14 assigned files were excluded for the confirmed reasons listed below; the remaining 41 files were included.
+- **Exclusions:** 12 assigned files were excluded for the confirmed reasons listed below; the remaining 43 files were included, with two locally corrected from the pinned source as recorded under Local corrections.
 
 ## Category accounting
 
 | Category | Assigned | Mirrored | Excluded |
 |---|---:|---:|---:|
 | `objectives-losses` | 15 | 8 | 7 |
-| `optimizers` | 24 | 18 | 6 |
-| `schedules-batching` | 8 | 7 | 1 |
+| `optimizers` | 24 | 19 | 5 |
+| `schedules-batching` | 8 | 8 | 0 |
 | `training-stability` | 8 | 8 | 0 |
-| **Total** | **55** | **41** | **14** |
+| **Total** | **55** | **43** | **12** |
 
 ## Mirrored files
 
-Each destination matches the checked-out source and the pinned source-commit blob after CRLF/LF normalization. Raw checkout line endings can differ; no content other than line endings was changed. Paths below are repository-relative; source paths are relative to the pinned source repository.
+Each destination matches the checked-out source and the pinned source-commit blob after CRLF/LF normalization, except the two locally corrected entries listed under Local corrections. Raw checkout line endings can differ; no content other than line endings was changed. Paths below are repository-relative; source paths are relative to the pinned source repository.
 
 - `pretrain-index/optimization/objectives-losses/eslm-entropy-risk-token-selection.md` — source `techniques/objectives-losses/eslm-entropy-risk-token-selection.md`
 - `pretrain-index/optimization/objectives-losses/goldfish-loss-memorization-mitigation.md` — source `techniques/objectives-losses/goldfish-loss-memorization-mitigation.md`
@@ -47,6 +47,7 @@ Each destination matches the checked-out source and the pinned source-commit blo
 - `pretrain-index/optimization/optimizers/dion3-nordion2-full-stack-orthogonal.md` — source `techniques/optimizers/dion3-nordion2-full-stack-orthogonal.md`
 - `pretrain-index/optimization/optimizers/galore-and-apollo-low-rank-optimizers.md` — source `techniques/optimizers/galore-and-apollo-low-rank-optimizers.md`
 - `pretrain-index/optimization/optimizers/lion-sign-momentum.md` — source `techniques/optimizers/lion-sign-momentum.md`
+- `pretrain-index/optimization/optimizers/muon-optimizer.md` — source `techniques/optimizers/muon-optimizer.md` (locally corrected)
 - `pretrain-index/optimization/optimizers/muon-rms-matching-and-split-qkv.md` — source `techniques/optimizers/muon-rms-matching-and-split-qkv.md`
 - `pretrain-index/optimization/optimizers/per-head-muon-orthogonalization.md` — source `techniques/optimizers/per-head-muon-orthogonalization.md`
 - `pretrain-index/optimization/optimizers/polar-express-and-normuon.md` — source `techniques/optimizers/polar-express-and-normuon.md`
@@ -62,6 +63,7 @@ Each destination matches the checked-out source and the pinned source-commit blo
 - `pretrain-index/optimization/schedules-batching/multi-power-law-lr-schedule.md` — source `techniques/schedules-batching/multi-power-law-lr-schedule.md`
 - `pretrain-index/optimization/schedules-batching/power-function-and-post-hoc-ema.md` — source `techniques/schedules-batching/power-function-and-post-hoc-ema.md`
 - `pretrain-index/optimization/schedules-batching/weight-decay-ema-timescale-scaling.md` — source `techniques/schedules-batching/weight-decay-ema-timescale-scaling.md`
+- `pretrain-index/optimization/schedules-batching/wsd-schedule.md` — source `techniques/schedules-batching/wsd-schedule.md` (locally corrected)
 - `pretrain-index/optimization/training-stability/adam-beta2-095-eps-tuning.md` — source `techniques/training-stability/adam-beta2-095-eps-tuning.md`
 - `pretrain-index/optimization/training-stability/adaptive-grad-clipping-zclip.md` — source `techniques/training-stability/adaptive-grad-clipping-zclip.md`
 - `pretrain-index/optimization/training-stability/batch-skipping-and-checkpoint-rollback.md` — source `techniques/training-stability/batch-skipping-and-checkpoint-rollback.md`
@@ -71,9 +73,16 @@ Each destination matches the checked-out source and the pinned source-commit blo
 - `pretrain-index/optimization/training-stability/small-scale-instability-proxies-and-spike-forensics.md` — source `techniques/training-stability/small-scale-instability-proxies-and-spike-forensics.md`
 - `pretrain-index/optimization/training-stability/unitwise-adaptive-grad-clipping-agc.md` — source `techniques/training-stability/unitwise-adaptive-grad-clipping-agc.md`
 
+## Local corrections
+
+Two entries were re-included after correcting the defect that caused their original exclusion:
+
+- `optimizers/muon-optimizer.md` — rights review: the quintic Newton-Schulz coefficients (3.4445, -4.7750, 2.0315) follow the MIT-licensed modded-nanogpt implementation (KellerJordan/modded-nanogpt, Copyright (c) 2024 Keller Jordan, MIT); the entry cites modded-nanogpt as its source. Included with that attribution; the source repository's CC0 declaration covers its own text, and the MIT-licensed coefficients remain under their original terms.
+- `schedules-batching/wsd-schedule.md` — `wsd_lr` now takes a `decay_shape` argument and implements both documented modes (`sqrt` and `linear`), raising on an unknown shape.
+
 ## Exclusions
 
-**14 of 55 assigned files were excluded.**
+**12 of 55 assigned files were excluded.**
 
 - `objectives-losses/bidirectional-mlm-pretraining.md` — Empty fallback mask can produce NaN cross-entropy for short/all-special inputs.
 - `objectives-losses/masked-diffusion-lm-pretraining.md` — Citation, masking-probability, and objective/normalization claims are inconsistent.
@@ -84,19 +93,17 @@ Each destination matches the checked-out source and the pinned source-commit blo
 - `objectives-losses/token-superposition-training.md` — Full vocabulary-sized logits/log-probabilities contradict the claimed memory complexity.
 - `optimizers/lars-and-lamb-layerwise-adaptive.md` — Tensor alpha passed to Tensor.add_ and contradictory zero-weight trust-ratio behavior.
 - `optimizers/meqmuon-matrix-equilibrating-muon.md` — Conceptual implementation omits cited paper selection/handling and explicitly leaves equations/results unverified.
-- `optimizers/muon-optimizer.md` — Possible adaptation of MIT-licensed modded-nanogpt Newton–Schulz code; exclude pending rights/originality review.
 - `optimizers/qk-clip-muonclip.md` — Default alpha and q_scale clamping conflict with the documented scaling behavior.
 - `optimizers/scion-norm-constrained-lmo.md` — Claimed operator-norm bound does not follow from the shown operations.
 - `optimizers/soren-sigmoid-spectral-reshaping.md` — Code implements a different spectral transformation and has an SVD-ordering error.
-- `schedules-batching/wsd-schedule.md` — Documentation offers multiple decay modes but the function implements only one.
 
 Excluded files were removed from the destination; the pinned source files were not modified.
 
 ## Validation results
 
-- Mirror integrity: **41/41** files match after CRLF/LF normalization; **0 content discrepancies**.
-- YAML frontmatter: **41/41** entries parsed with required fields and matching IDs; **0 errors**.
-- Fenced Python: **42** blocks passed syntax compilation; **0 syntax errors**. Snippets were not executed.
+- Mirror integrity: **43/43** files match after CRLF/LF normalization, with the two local corrections recorded above; **0 content discrepancies**.
+- YAML frontmatter: **43/43** entries parsed with required fields and matching IDs; **0 errors**.
+- Fenced Python: **44** blocks passed syntax compilation; **0 syntax errors**. Snippets were not executed.
 - General archive validation is run by the maintainer after this metadata update; final combined results are recorded in the PR description.
 - External citation targets, external licenses, and technical claims were not comprehensively network-validated. The upstream npm validation suite was not run because dependencies were not installed.
 
