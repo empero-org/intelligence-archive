@@ -1,0 +1,118 @@
+# lean-native: a formally verified optimizing compiler backend for Lean 4
+
+*Original synthesis for the Intelligence Archive, 2026-12-25. No upstream code, proofs, benchmarks, or artifacts are vendored; the repository and its documents are linked, not redistributed. See `PROVENANCE.md` for exact commit pins, license, and verification limits.*
+
+`lean-native` (`lfglabs-dev/lean-native`, MIT) is an experimental compiler backend that compiles Lean 4 programs to native executables without going through Lean's default C backend. It lowers type-checked code into a small intermediate language (`LNIR0`), optimizes it with machine-checked proofs, and emits LLVM IR (or optional GPU and embedded code). The project's stated goal is to reach hand-tuned SIMD, multicore, and GPU speed from simple Lean 4 definitions, while keeping a small, line-locked trusted base and separating untrusted optimization search from kernel-checked verification. This note covers the compiler pipeline, the verified passes and the trusted base, the "untrusted search, verified gates" design, the 16-bit split SIMD optimization and its proof, the benchmark claims and their status (prototype versus `main`), and the autonomous-optimization ("autoresearch") angle. It is a synthesis of the repository's own documents at pinned commits; every empirical number below is author-reported and was not independently reproduced here.
+
+Why this belongs in an ML/AI research archive: the same machinery is aimed at the kernels and compilers that ML workloads depend on. The project's benchmark suite includes `matmul`, `chacha20`, `pipeline`, `histogram`, `compaction`, and `crc32c`, and its roadmap targets SIMD vectorization, unboxed arrays, threads, and GPU PTX generation for naive Lean loops. Verified compilation and AI-driven compiler optimization are also a research direction in their own right: the repository is explicitly built as an autonomous optimization research platform, with a registry of research tasks, candidate records, and a seven-stage promotion lifecycle in which agents and search engines propose rewrites that kernel-checked gates accept or reject.
+
+## Boundary with existing archive material
+
+Checked 2026-12-25 against the live repository. No folder named `lean-native`, `verified-compiler`, `lean4`, or `compiler-verification` exists, and no existing topic covers formal verification of a compiler backend. The nearest neighbours are the systems and kernel notes, and the boundary is stated rather than re-argued:
+
+- `kernel-optimization/` covers memory movement, tile shape, compiler transformations, and quantized execution for GPU kernels, as a synthesis of papers and documentation. It does not cover verified compilation or a Lean 4 compiler backend.
+- `kernel-benchmarking/` covers measurement contracts for GPU and distributed kernels. This note's benchmark discussion is about a specific compiler's claims and their prototype-versus-main status, not a general benchmarking method.
+- `kernel-profiling-debugging/` covers profilers, sanitizers, and compiled-versus-eager correctness for PyTorch and CUDA. `lean-native` has its own observatory and evidence-report tooling, which is a verification-coverage instrument rather than a profiler.
+- `optimization/` covers training optimizers (Muon, zeroth-order methods, step-efficient training), not compiler optimization.
+- `flash-attention-training-backward/`, `galaxy-lm/`, and `pretrain-index/systems/` cover attention kernels, a CUDA language-model stack, and mirrored systems techniques. None covers a compiler backend or formal verification.
+
+The `pretrain-index` mirror has no entry for `lean-native` or for verified compilation. This note is therefore the first synthesis of the subject in the archive, and it cross-references the kernel notes only where the benchmark workloads meet them.
+
+## Method map
+
+| Layer | What it is | Representative source | Qualification |
+| --- | --- | --- | --- |
+| Frontend (trusted) | Lean 4 (`v4.37.1`) kernel, elaborator, and `Expr -> LCNF` compiler passes produce `.mono` and `.impure` LCNF | `README.md`, `docs/VERIFICATION.md` | Trusted, not proved; `front` and `lcnf` stages are `L0` for general Lean source |
+| Ingest | `LCNFIngest` translates supported `.impure` LCNF declarations into `LNIR0`, with an `IngestCert` validation gate | `docs/ARCHITECTURE.md`, `docs/VERIFICATION.md` | Conforming fragment only; `ingest` stage `L1` on the SipRound slice |
+| Core IR (`LNIR0`) | 13-constructor A-normal-form IR with explicit Perceus reference counts and a zero-rollback `guard` | `docs/ARCHITECTURE.md` | Deliberately fixed at 13 constructors; `OmniEval` big-step semantics is about 110 LOC |
+| Verified passes | Case/function inlining, scalar-tuple unboxing, single-threaded reference-count reuse, fixed-width arithmetic/bitwise peepholes, checked rewrite DAGs | `docs/VERIFICATION.md`, `docs/OPTIMIZATION_RESEARCH.md` | Proved against `OmniEval` `RefinesOn`; `opt` stage `L3` on the SipRound slice |
+| Parallel dataflow | Semantic dataflow IR, kernel-proved `checkScheduleLegal`, generated `pthread` threads (`--dataflow-workers=W`) | `docs/VERIFICATION.md`, `docs/DECISIONS/ADR-0004-semantic-dataflow-and-schedule-synthesis.md` | Pure-kernel schedule legality is `L2`; runtime `pthread`/OS/C11 memory model is trusted |
+| LLVM lowering | `LNIR0 -> LLVMAst`, total printer/parser inversion (`ppModule_roundtrip`), poison-aware `VeIRValidator` | `docs/ARCHITECTURE.md`, `docs/VERIFICATION.md` | Lowering simulation covers the non-recursive scalar call-closed slice; recursion and closures open |
+| Backends | `--backend=lnir` (pure verified pipeline), `--backend=hybrid` (native call-cones plus stock fallback), `--backend=lake-llvm` (stock Lean) | `docs/ARCHITECTURE.md` | `hybrid` emits a JSON receipt of proved/compiled/fallback declarations |
+| Optional targets | CUDA PTX, AMDGPU `.hsaco`, Metal, SPIR-V, TPU StableHLO, 32-bit MCU profiles | `docs/ARCHITECTURE.md`, `observatory/REPORT.md` | Opt-in Lake targets; several are evaluator-level or specification-only, not wired to `LNIR0` lowering |
+| Verification observatory | Auto-checked `10 targets x 8 distinctions` matrix, coverage denominators, axiom audit | `observatory/REPORT.md` | Snapshot at an earlier revision (`0c109f1a...`), not the `main` head pinned here |
+
+## The mechanism: verified compilation with a small trusted base
+
+### Pipeline and the three backend modes
+
+The pipeline is `your .lean code -> lean -> compiler IR -> ingest -> LNIR -> optimize -> LLVM IR -> clang -> native binary` (README). Lean handles packages, type-checking, and proofs; `lean-native` replaces codegen, not `lake` or `lean`. `LCNF` is the stock Lean compiler's normal form produced after type-checking and proof erasure, and `lean-native` hooks in at `.impure` LCNF, right before Lean's stock C codegen, where boxing and reference counting are already explicit. `LNIR0` is a clean-room 13-constructor ANF IR (`letLit`, `letOp`, `alloc`, `reuse`, `rcInc`, `rcDec`, `call`, `cases`, `jp`, `jmp`, `guard`, `ret`, `unreachable`) with explicit single-threaded Perceus reference counts and a zero-rollback `guard cond fast fallback`. The design rationale is that proving passes sound against a small big-step semantics (`OmniEval`, about 110 LOC) is simpler than proving them directly on raw LLVM IR, and that passes optimize `LNIR0` once before lowering to `LLVMAst` or to opt-in accelerator and freestanding ASTs.
+
+The three backend modes differ in how much is compiled natively. `--backend=lnir` is the pure verified `LCNF -> LNIR0 -> LLVMAst` pipeline and is fail-closed: if any declaration in the closure falls outside native `LNIR0`, the build fails (`fallback_decls = []`). `--backend=hybrid` compiles supported call-cones natively and delegates the rest to stock Lake/LLVM via `objcopy --weaken-symbols`, verified by `nm`, and emits a structured JSON receipt (`proved_decls`, `compiled_decls`, `fallback_decls`, `fully_proved_closure`). `--backend=lake-llvm` delegates cleanly to Lean's stock C/LLVM backend. GPU (`CUDA`, `AMDGPU`, `SPIR-V`, `Metal`), `TPU`, and 32-bit MCU targets build on demand as opt-in Lake targets.
+
+### What is proved, and what is assumed
+
+The repository is careful to separate kernel-checked theorems from trusted assumptions, and this distinction is the main reason to read it. Proven in Lean's kernel (audited against standard Lean axioms in `AxiomAudit.lean` and paired with negative mutation tests), per the README and `docs/VERIFICATION.md`:
+
+- IR ingest and the default optimization passes preserve evaluation outputs on terminating runs.
+- Parallel loop splitting (`--dataflow-workers=W`) for a recognized `UInt64` sum-of-squares loop returns the sequential sum and leaves caller memory unchanged, with inline fallback when thread creation is refused.
+- LLVM emission and validated binary slices: lowering non-recursive scalar functions and call-free boxed-object wrappers to LLVM IR (including `.ll` text printing and parsing back) preserves results; decoded machine code is verified on fixed `x86-64` (`SipRound`), `RV32IMAC` (Sail), `AMDGPU` (`.hsaco` fixtures), `SPIR-V` (`.spv` word codec), and a 2-lane PTX barrier (`Lachesis`) slice.
+
+Assumed without proof (line-locked in `TRUSTED.md`): the Lean `v4.37.1` kernel, elaborator, `@[csimp]` replacement dispatch, and general `Expr -> LCNF` compiler passes; `clang`/LLVM codegen outside the validated binary slices; the system linker (`lld`, `objcopy`, `nm`); Lean's C runtime (`libleanshared`, `<lean/lean.h>` layout, FFI); POSIX `pthreads`; the C11/CPU weak memory model; and hardware. Out of scope today: `Float`/`Float32` (delegated to stock Lean in `hybrid` mode), concurrent reference counting on shared heap objects, non-terminating runs, and physical GPU execution in CI.
+
+The observatory's own "unverified and unsupported regions" list is unusually candid and worth recording: general `Expr -> LCNF` frontend soundness is unproved (`front` and `lcnf` remain `L0`); `Float`/`Float32` have no native semantic coverage; concurrent `m_rc < 0` reference counts are unmodeled; divergence and stuck/failing runs are open; general `clang -O2/-O3` output is not translation-validated; no CUDA kernel has run on NVIDIA hardware and there is no device test; general GPU `RefinesOn` is open; and Wave 4 direct ISA lowering is not started. The observatory snapshot reports 2470 distinct fully qualified theorem names registered in `AxiomAudit.lean` and warns that theorem counts measure kernel hygiene, not semantic correctness.
+
+### "Untrusted search, verified gates"
+
+The project's organizing idea is that optimization discovery is untrusted while verification and promotion are gated. Heuristics, e-graphs, and parallel schedulers propose rewrites outside the trust base; Lean checkers verify each rewrite and fall back to sequential code if any check fails. `docs/OPTIMIZATION_RESEARCH.md` describes a seven-stage lifecycle: observed bottleneck, frozen research task (`registry/tasks/TASK-*.json`), untrusted candidate (agent, human, or search), independent semantic check (`FastCheck` plus kernel proof or gate), independent benchmark (`N >= 11` interleaved A/A plus A/B, gain at least twice the A/A noise), three-model governance quorum, and either production promotion or a retained research result. Stage invariants include "no self-approval" (a candidate generator cannot edit its frozen semantic contract, weaken `AxiomAudit.lean`, relax `benchmarkGate`, or modify `turbo-lean.toml` thresholds), fast refutation before expensive proof (`FastCheck`, under 1 ms), and separation of correctness from profitability (a proved but unprofitable candidate is recorded honestly as `rejected_retained`).
+
+The verification mechanisms are concrete and typed: a checked certificate gate (`CertifiedGate` with `withFallback`), a two-polarity congruence DAG (`CongruenceDag` with `eqExact` versus `refines`), reduced-product abstract interpretation (`AiPcc`), static `LNIR0 -> LNIR0` passes proved against `OmniEval`, reference-proved `@[csimp]` replacements, and a checked dataflow schedule (`checkScheduleLegal` under explicit `MonoidLaw`/`AssocLaw`/`HomomorphismLaw` facts). `docs/GOVERNANCE.md` adds that governance is not a proof: no vote overrides the kernel or CI, and independent review exists because the kernel verifies that a theorem inhabits its type, not that the specification matches intent.
+
+## The 16-bit split SIMD optimization and its proof
+
+The headline result in the discovery post is a rewrite that splits a 32-bit sum into two 16-bit halves and proves that 32-bit registers will not overflow, packing twice as many numbers per SIMD instruction as hand-tuned C. The proof lives on the unmerged `exp/int-12` branch, in `LeanNative/Rewrite/Packed.lean` (commit `a1367894b8`, "Packed sums: a fold that adds words to a 64-bit sum adds the halves in 32 bits over blocks (`sum_pack`)"). It is not on `main` at the pinned commit.
+
+The mechanism, as read from that file, is as follows. A naive fold adds 32-bit words to a 64-bit sum, which widens every word to 64 bits and halves the number of elements per vector. The rewrite instead adds the low 16 bits and the high 16 bits of each word into two separate 32-bit accumulators, over blocks short enough that neither sum can overflow, and widens only the block sums. The identity is `sum x = sum low_16 + 2^16 * sum high_16`, and the block length is 16384 elements: since each half is at most 65535, `16384 * 65535 < 2^32`, so a 32-bit accumulator cannot overflow within a block. The file states and proves this as `halves_add` (the per-step low/high split and the exact 64-bit recombination), `sumHalves_eq` (the half-accumulating loop equals the widening loop under the no-overflow bounds), `sumBlocks_eq` (blocked accumulation equals the full loop), and `sum_pack` (the packed-array fold equals the original `Stages.fused` fold). The proof uses `UInt32.toNat_and`, `Nat.and_two_pow_sub_one_eq_mod`, `Nat.shiftRight_eq_div_pow`, and `omega`, with no `sorry` and no `native_decide` in the file. The packed representation itself is also proved: `pack` stores four bytes per `UInt32` instead of eight, with `pack_fold`, `pack_toList`, `rd_pack`, and `unpack_pack` relating the packed and unpacked views.
+
+Two qualifications matter. First, the rewrite is a source-level rule in the rewrite engine (`LeanNative/Driver/RuleEngine.lean` lists `sum_pack` among `packReaders`), matched by code shape rather than by name, and it is proved equal to the original Lean definition, not to a handwritten kernel. Second, the claim that this beats hand-tuned C on the `pipeline` benchmark is a prototype measurement on `exp/int-12`, not a `main` result; the `main` README itself labels it "Prototype (`exp/int-12`)" and states that `main` today is 105.3 ms for the same benchmark. The proof is in the repository; the performance claim is author-reported and was not reproduced here.
+
+## Benchmark claims and their status
+
+The repository is explicit that results distinguish `main` from unmerged prototype branches, and this note keeps that distinction. All numbers are author-reported.
+
+On `main` (pinned commit `01275b05c2be72f00f62f5d57cbf52c458156076`, 2026-12-25), the README reports:
+
+- The 13-program `native-benchmarks` suite on one core is about `1.0x` stock Lean median, `4.3x` faster than naive C on `expr_trees`, and `345x` median behind Expert C. The external suite's `RESULTS.md` (measured 2026-12-23 on an AMD Ryzen 9 9950X and an NVIDIA DGX Spark, with `lean-native` at commit `2c3b3bd`) shows `pipeline` at 105,254 µs versus 97,998 µs for stock Lean on the large input, and `lean-native` within about 10% of stock Lean everywhere except `matmul`, where it was about 18% slower.
+- Offline optimizer and compiler passes: `6.1x` on `EqualArgs`, `1.62x` on allocation elision, and `1.16x` on LLVM printing.
+- Verified library kernels: `1.98x` xxHash64, `1.61x` 2D SDF shapes, and `1.38x` JSON scanner, as drop-in `@[csimp]` kernels.
+
+On the unmerged `exp/int-12` prototype (branch head `f355dbec5ace46ee505296d3fa44c919e89a53df`, 2026-12-24; 138 commits ahead of and 9 behind `main`, i.e. diverged), the README reports the `pipeline` result: `1.44 ms` versus `1.51 ms` Expert C, `24x` faster than Rust/C/Zig, `68x` faster than `98.0 ms` stock Lean, with `18/39` expert-C passes. The branch is large (it adds a "loop language", proved kernels for `chacha20`, `life`, `matmul`, `walsh_hadamard`, `divisor_sum`, `max_subarray`, `histogram`, `crc32c`, `nqueens`, `expr_trees`, and a rewrite engine) and is explicitly experimental.
+
+A third prototype, `feat/auto-rewrites-naive-bench` (commit `f73b279`, closed PR #351), is documented in `PROTOTYPE.md` on the `bench/rewrite-prototype` branch of `native-benchmarks`. It reports four automatic rewrites (`divisor_sum`, `max_subarray`, `chacha20`, `matmul`) with kernel-checked `original = optimized` theorems, but notes that the fast code it calls is handwritten C and CUDA, that the prototype is not meant to be merged, and that two CI jobs failed on proof-continuity checks. This is a useful caution: "proved equal to the original" and "the fast kernel is proved" are different claims, and the prototype only had the first.
+
+The benchmark methodology itself is documented in `docs/BENCHMARKING.md`: semantic invariance first (every binary prints work units, error count, and a digest), separate metric dimensions (compile time, runtime, A/A noise, peak RSS, code size, certificate-checking overhead), an interleaved A/A plus A/B protocol with `N >= 11` and a promotion gate of `ab_gain_permille >= 2 * aa_spread_permille`, and a distinction between promotion-grade and exploratory evidence. This is a stricter protocol than most compiler benchmarks, and it is part of why the project's own claims are scoped as carefully as they are.
+
+## The autoresearch angle
+
+The discovery post frames the 16-bit split as the output of "a big autoresearch run" on the compiler. The repository supports that framing structurally rather than by naming "autoresearch": it is described as an "autonomous optimization research platform", with a registry of research tasks (`registry/tasks/`), candidate records (`registry/candidates/`), optimization records (`registry/optimizations/`), benchmark results (`registry/benchmark_results/`), and a deterministic priority model (`priority_score = confidence * (P + F + V + S + M) / 5`). The seven-stage lifecycle explicitly names "agent / human / search" as the untrusted candidate generator, and `docs/AGENT_CONTRIBUTING.md` and `CONTRIBUTING.md` describe how agents claim tasks and submit PRs. The `exp/int-*` branches are a sequence of numbered integration rounds (int-1 through int-15), and the commit messages read like an automated research log ("Experimental: generated threads, round 3", "Experimental: source rules, round 2 final, with the axiom check"). The `exp/int-12` branch's `RuleEngine.lean` is a 1532-line rewrite engine driven by proved theorems, and the `experiments/e9/sum/` directory contains generated positive and near-miss test programs (`hit_pipeline.lean`, `near_narrow.lean`, `near_swapped.lean`, and others) for the packed-sum rule.
+
+The research-relevant claim is not that an AI wrote a compiler, but that the architecture makes AI-driven optimization safe to try: an untrusted search can propose a rewrite, a kernel-checked gate accepts or rejects it, a benchmark gate decides profitability, and a failed candidate is retained rather than silently discarded. Whether that loop scales beyond a handful of benchmark shapes is an open question, and the prototype-versus-main gap is the current evidence about it.
+
+## Evaluation guidance
+
+A report on `lean-native` or a similar verified compiler that others can build on should state:
+
+1. The exact commit and branch, because `main` and the `exp/int-*` prototypes differ by orders of magnitude on the headline benchmark.
+2. Whether a performance claim is a kernel-checked theorem, a proved rewrite to a trusted handwritten kernel, or a prototype measurement, since the project itself distinguishes these.
+3. The trusted base for the claim: which parts of the pipeline are kernel-proved and which are assumed (`TRUSTED.md`), and whether the benchmark path exercises the verified code or a fallback.
+4. The benchmark protocol: `N >= 11` interleaved A/A plus A/B, the noise floor, the baseline (stock Lean, naive C, Expert C), and the hardware, because the project's own gate is relative to measured noise.
+5. The coverage denominator: declaration census, stage contracts, whole-module closure, and composed workloads are four different measures and are not to be averaged.
+6. Whether the target is `main`-wired or opt-in/evaluator-only (CUDA, Metal, TPU, MCU), since several targets are not wired to `LNIR0` lowering.
+
+## Limits and open questions
+
+No result in this note was independently reproduced; every number is author-reported from the repository's documents or the external benchmark suite at the stated commits. The observatory snapshot is at an earlier revision (`0c109f1a...`) than the `main` head pinned here, so its counts and statuses may lag `main`. The 16-bit split proof was read from the `exp/int-12` branch file, not checked by running Lean, and its performance claim (`1.44 ms` versus `1.51 ms` Expert C) is a prototype measurement on one machine. The `exp/int-12` branch is diverged from `main` (138 ahead, 9 behind), so it is not a clean superset and its results may not transfer. The external `native-benchmarks` `RESULTS.md` is pinned to `lean-native` commit `2c3b3bd`, not the `main` head, and the prototype `PROTOTYPE.md` is a different branch (`feat/auto-rewrites-naive-bench`) with handwritten kernels. Open questions: whether the verified pipeline can cover recursive functions, closures, and `Float`; whether the `exp/int-*` passes will merge and hold their gains on `main`; whether physical GPU execution and general GPU `RefinesOn` will be established; and whether the untrusted-search/verified-gate loop generalizes beyond the benchmark shapes it was built around.
+
+## References
+
+- `lfglabs-dev/lean-native`, repository, MIT License, `main` at commit `01275b05c2be72f00f62f5d57cbf52c458156076` (2026-12-25): https://github.com/lfglabs-dev/lean-native
+- `lean-native` `README.md` at `main` (benchmark table, pipeline, proven/assumed summary).
+- `lean-native` `docs/ARCHITECTURE.md` at `main` (pipeline, backend modes, LNIR0, LLVMAst, extension points).
+- `lean-native` `docs/VERIFICATION.md` at `main` (soundness invariants, semantic contracts, open obligations).
+- `lean-native` `docs/BENCHMARKING.md` at `main` (measurement protocol, workload suite).
+- `lean-native` `docs/OPTIMIZATION_RESEARCH.md` at `main` (seven-stage lifecycle, optimization families).
+- `lean-native` `TRUSTED.md` at `main` (line-locked trusted base).
+- `lean-native` `observatory/REPORT.md` at `main` (verification matrix, coverage, axiom audit; snapshot revision `0c109f1a793d64a2f3f14946fdc208ae3e83f4cc`).
+- `lean-native` `exp/int-12` branch at commit `f355dbec5ace46ee505296d3fa44c919e89a53df` (2026-12-24), including `LeanNative/Rewrite/Packed.lean` and the `sum_pack` commit `a1367894b8eca7d7316a607938ebf4a614a373b4`.
+- `Th0rgal/native-benchmarks`, `main` at commit `fd9d1df530c00756abe8a388133b2f81c375b9a9` (`RESULTS.md`, `GAPS.md`), and `bench/rewrite-prototype` at commit `6ac8c6783eb19e4543891c45b9399912e03b783a` (`PROTOTYPE.md`).
+- Discovery pointer (not a primary source): X post by `@thomasmc` (th0rgal), 25 Dec 2026, https://x.com/thomasmc/status/2136394554060198159.
