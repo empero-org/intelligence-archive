@@ -16,11 +16,13 @@ intelligence-archive/
 │   └── examples/
 ├── activation-steering/
 ├── agentic-environments/
+├── ai-in-neuro/
 ├── block-attention-res/
 ├── block-recurrent-fbt/
 ├── byte-level/
 ├── chorus-ple-ngram-memory/
 ├── classic-energy-based-models/
+├── copy-paste-language-models/
 ├── count-ngram-precompute/
 ├── decentralized-federated-pretraining/
 ├── dense-to-moe/
@@ -52,6 +54,7 @@ intelligence-archive/
 ├── large-scale-moe/
 ├── latent-feedback/
 │   └── examples/
+├── lean-native/
 ├── linear-attention-evaluation/
 │   └── examples/
 ├── linear-attention-fla-gdn/
@@ -73,6 +76,7 @@ intelligence-archive/
 ├── mhar-msar/
 │   └── examples/
 ├── mhc-residual/
+├── mmview/
 ├── model-merging/
 ├── mudd-family/
 │   └── examples/
@@ -139,11 +143,13 @@ Each entry gives the folder's own title and a one- or two-sentence summary drawn
 - [abliteration-evaluation](abliteration-evaluation/) — Abliteration Evaluation — What the Edit Costs, and How It Is Measured. What removing a refusal direction costs: capability and safety regressions, evaluation protocols, and how the effect is measured — with every quantitative claim labelled by evidence strength.
 - [activation-steering](activation-steering/) — Activation Steering — Pain Axis and Related Methods. Here, activation steering means adding or modifying a direction in a model's residual stream. It is not the same as single-neuron gating or other neuron-specific interventions.
 - [agentic-environments](agentic-environments/) — Agentic Environments. Covers SWE-bench, SWE-Gym, SWE-smith, WebArena, OSWorld, and AgentBench, with attention to verifiable rewards and environment construction.
+- [ai-in-neuro](ai-in-neuro/) — LLMs in Systems Neuroscience: frontier agents on raw-data analysis benchmarks. An original synthesis of the off policy 'LLMs in Systems Neuroscience' benchmark: frontier coding agents writing custom pipelines for spike inference from calcium movies and 3D two-photon-to-EM neuron matching, with results, ablations, gates, and caveats.
 - [block-attention-res](block-attention-res/) — Block Attention Residuals and ResFormer. This note compares two different ideas that are easy to conflate: attention over earlier states across network depth, and residual connections inside a Transformer's value pathway.
 - [block-recurrent-fbt](block-recurrent-fbt/) — Block Recurrent Full-Bandwidth Transformer (Block FBT). Block-level latent recurrence for full-bandwidth transformers that allows one forward pass to verify a block of speculative drafts, with reported accuracy, speed, drafter-dependence, and scale caveats.
 - [byte-level](byte-level/) — Byte-level models: reading bytes instead of subwords. An original family map of tokenizer-free language models: byte-level BPE, isotropic character models, fixed and dynamic patching, and learned chunking, plus bits-per-byte evaluation pitfalls and the SuperBPE counterpoint.
 - [chorus-ple-ngram-memory](chorus-ple-ngram-memory/) — Chorus-PLE and n-gram memory embeddings: a critical comparison. An original critical comparison of Chorus-PLE and related n-gram/memory-embedding methods, separating reported claims from source-verified behavior.
 - [classic-energy-based-models](classic-energy-based-models/) — Classic energy-based models for language. Classic sequence-level EBMs assign an energy to a whole sequence or candidate text and may be trained with contrastive or noise-contrastive estimation and sampled with MCMC, Langevin dynamics, or importance sampling.
+- [copy-paste-language-models](copy-paste-language-models/) — Copy-Paste Language Models: an explicit copy head beside the LM head. An original synthesis of Copy-Paste Language Models (CPLM): a lightweight copy head beside the LM head that attends over past tokens and marginalizes by token identity, with the gradient-bottleneck explanation, pretraining evidence, and NanoGPT speedrun connection.
 - [count-ngram-precompute](count-ngram-precompute/) — COUNT: Offline n-gram count tables for host-memory language models. Before OLMo-core training, COUNT counts token n-grams through order 6 offline, applies stupid-backoff scores, and packs top-K continuations plus 8-bit scores into a host-mmap’ed table.
 - [decentralized-federated-pretraining](decentralized-federated-pretraining/) — Decentralized and federated pretraining: internet-scale runs, churn, sparse communication, and data sovereignty. The broader decentralized and federated setting: internet-scale runs, churn, sparse communication, data sovereignty, and heterogeneous low-bandwidth training.
 - [dense-to-moe](dense-to-moe/) — Dense to MoE: converting dense checkpoints into mixture-of-experts models. Dense-to-MoE conversion takes an already trained dense Transformer and turns its feed-forward networks (FFNs) into routed experts, instead of training a mixture-of-experts (MoE) model from random initialization.
@@ -165,6 +171,7 @@ Each entry gives the folder's own title and a one- or two-sentence summary drawn
 - [language-model-training](language-model-training/) — Language Model Training Benchmarks. This umbrella groups benchmark definitions, fixed setups, records, and caveats for related language-model training experiments. It does not imply that the benchmarks have identical rules.
 - [large-scale-moe](large-scale-moe/) — Large-scale MoE serving — EP, MLA, parallelism, capacity, and interconnects. MoE serving at scale: expert parallelism, multi-head latent attention, parallelism and capacity trade-offs, memory accounting, and interconnect costs.
 - [latent-feedback](latent-feedback/) — Latent feedback for language models. Here latent feedback means feeding a continuous hidden state from one autoregressive position into the computation of a later position. It is an architecture, training, and serving family—not one standardized algorithm.
+- [lean-native](lean-native/) — lean-native: a formally verified optimizing compiler backend for Lean 4. An original synthesis of the lean-native formally verified optimizing compiler backend for Lean 4: LNIR0 IR, kernel-checked passes, the line-locked trusted base, the 16-bit split SIMD proof, and prototype-versus-main benchmark status.
 - [linear-attention-evaluation](linear-attention-evaluation/) — Linear-attention variants: evaluation, scaling, and serving. Linear attention is a family of token-mixing mechanisms, not a single architecture or a guarantee of lower end-to-end cost.
 - [linear-attention-fla-gdn](linear-attention-fla-gdn/) — FlashLinearAttention, DeltaNet, and Gated Delta Networks. Maps the FlashLinearAttention (FLA) ecosystem, the delta-rule family, and closely related state-space and gated-linear designs, separating recurrent inference, chunkwise training, and fused kernels.
 - [linear-attention-foundations](linear-attention-foundations/) — Foundations of linear attention and gated recurrent sequence models. The topic is kernelized linear attention and recurrent associative memory, together with gated and delta-rule variants.
@@ -180,6 +187,7 @@ Each entry gives the folder's own title and a one- or two-sentence summary drawn
 - [merging-pretraining-runs](merging-pretraining-runs/) — Merging across pretraining runs: data mixtures, trajectories, continual-pretraining experts, and independent checkpoints. The harder merging case across runs and branches: nearby data mixtures, forked mid-training trajectories, continual-pretraining experts, and fully independent pretraining runs.
 - [mhar-msar](mhar-msar/) — MHAR and MSAR: residual and depth-attention methods. This note compares two residual-attention designs and places them beside the older residual, dense-connection, and multi-stream families. It is a research synthesis, not a reproduction of any model or benchmark.
 - [mhc-residual](mhc-residual/) — mHC and residual-stream stabilization. This note surveys mHC and nearby methods for controlling residual-stream signal, gradients, initialization, and training cost. It is an original synthesis, not a reproduction of any training run.
+- [mmview](mmview/) — MMView: multiview ensembles for multimodal tabular learning. An original synthesis of MMView (Yandex Research): multiview ensembles for multimodal tabular learning that mix fine-tuned LoRA views with frozen encoder layers to counter memorization, with MulTaBench results and compute-accuracy trade-offs.
 - [model-merging](model-merging/) — Model merging: task arithmetic, interference resolution, and coefficient search. Plain task-vector weight merging combines several fine-tunes that share a common base into a single checkpoint of the same size, without further training; that same-size, no-further-training, shared-base description…
 - [mudd-family](mudd-family/) — MUDD, MUDDFormer, and the Limette/Limite name check. Separates MUDD and MUDDFormer residual-connection and depth-attention designs, and checks the Limette/Limite naming against primary sources.
 - [muonh-muonc](muonh-muonc/) — MuonH and MuonC: norm projection versus corrected weight decay. Compares MuonH (Muon wrapped in Hyperball norm projection) and MuonC (Muon with corrected weight decay), with paper pins and implementation caveats.
