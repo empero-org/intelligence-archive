@@ -2,9 +2,9 @@
 
 ## Scope
 
-This note is original coverage of the technique id `rope-and-context-extension`, which the `pretrain-index` edge graph cites 30 times but which has no mirrored file. It covers rotary position embeddings (RoPE) and the families that extend a RoPE model's usable context window: position interpolation, frequency scaling, base-frequency increase, searched per-dimension rescaling, and staged extension, plus implementation pitfalls.
+This note is original coverage of the technique id `rope-and-context-extension`, which the `pretrain-index` edge graph cites 30 times; the mirror entry was re-included after local correction. It covers rotary position embeddings (RoPE) and the families that extend a RoPE model's usable context window: position interpolation, frequency scaling, base-frequency increase, searched per-dimension rescaling, and staged extension, plus implementation pitfalls.
 
-Boundary with existing archive material, checked 2026-12-24: no `rope-and-context-extension/` folder existed. The mirror entry with this id was excluded from the `pretrain-index/architecture` mirror; the exclusion reason is recorded in `../pretrain-index/architecture/PROVENANCE.md` and is not reproduced here as content. The note links the mirrored positional-encoding entries (LongRoPE, dynamic YaRN window warmup, NoPE/iRoPE, multimodal RoPE, T5 relative position bias, path attention Householder PE) and the RoPE scaling-law entry rather than repeating their pins. Staged length training is covered in `../sequence-length-curriculum/`.
+Boundary with existing archive material, checked 2026-12-24: no `rope-and-context-extension/` folder existed. The mirror entry with this id was excluded from the `pretrain-index/architecture` mirror and later re-included after local correction; the correction is recorded in `../pretrain-index/architecture/PROVENANCE.md` and is not reproduced here as content. The note links the mirrored positional-encoding entries (LongRoPE, dynamic YaRN window warmup, NoPE/iRoPE, multimodal RoPE, T5 relative position bias, path attention Householder PE) and the RoPE scaling-law entry rather than repeating their pins. Staged length training is covered in `../sequence-length-curriculum/`.
 
 ## Primary sources and exact pins
 

@@ -2,9 +2,9 @@
 
 ## Scope
 
-This note is original coverage of the technique id `flash-attention-training-backward`, which the `pretrain-index` edge graph cites 11 times but which has no mirrored file. It covers IO-aware exact attention and specifically the backward pass during training: what is saved, what is recomputed, how the family progressed, and implementation pitfalls.
+This note is original coverage of the technique id `flash-attention-training-backward`, which the `pretrain-index` edge graph cites 11 times; the mirror entry was re-included after local correction. It covers IO-aware exact attention and specifically the backward pass during training: what is saved, what is recomputed, how the family progressed, and implementation pitfalls.
 
-Boundary with existing archive material, checked 2026-12-24: no `flash-attention-training-backward/` folder existed. The upstream entry with this id was excluded from the systems mirror; the reason is recorded in `../pretrain-index/systems/PROVENANCE.md` and is not reproduced here as content. Fused-kernel and systems coverage lives in `../kernel-optimization/`, `../kernel-benchmarking/`, `../kernel-profiling-debugging/`, and the mirror entries linked from the README. This note covers the attention kernel family itself.
+Boundary with existing archive material, checked 2026-12-24: no `flash-attention-training-backward/` folder existed. The upstream entry with this id was excluded from the systems mirror and later re-included after local correction; the correction is recorded in `../pretrain-index/systems/PROVENANCE.md` and is not reproduced here as content. Fused-kernel and systems coverage lives in `../kernel-optimization/`, `../kernel-benchmarking/`, `../kernel-profiling-debugging/`, and the mirror entries linked from the README. This note covers the attention kernel family itself.
 
 ## Primary sources and exact pins
 

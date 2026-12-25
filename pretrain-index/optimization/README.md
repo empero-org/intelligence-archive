@@ -7,12 +7,12 @@ This directory mirrors a curated subset of technique Markdown entries from [Sudh
 | Category | Assigned | Mirrored | Excluded |
 |---|---:|---:|---:|
 | `objectives-losses` | 15 | 8 | 7 |
-| `optimizers` | 24 | 18 | 6 |
-| `schedules-batching` | 8 | 7 | 1 |
+| `optimizers` | 24 | 19 | 5 |
+| `schedules-batching` | 8 | 8 | 0 |
 | `training-stability` | 8 | 8 | 0 |
-| **Total** | **55** | **41** | **14** |
+| **Total** | **55** | **43** | **12** |
 
-**14 confirmed defective or rights-review entries are excluded.** See [PROVENANCE.md](PROVENANCE.md) for the reasons and complete inventory.
+**12 confirmed defective or rights-review entries are excluded.** Two entries were re-included after local correction; see [PROVENANCE.md](PROVENANCE.md) for the reasons, the local corrections, and the complete inventory.
 
 Filenames and category paths are preserved for included entries under `pretrain-index/optimization/<category>/<filename>`. Frontmatter edges are preserved as source metadata and may reference excluded or unmirrored techniques. Only the remaining technique Markdown and its inline/code-fence pseudocode are included. External papers, figures, datasets, weights, checkpoints, and external repository artifacts are not vendored.
 
@@ -22,7 +22,7 @@ The source repository dedicates its original content and code to **CC0 1.0 Unive
 
 ## Validation
 
-- Mirror integrity: **41/41** included files match after CRLF/LF normalization; **0 content discrepancies**.
-- Frontmatter: **41/41** included entries parsed with the required fields and matching IDs.
-- Fenced Python: **42** included blocks passed syntax compilation; the snippets were not executed.
+- Mirror integrity: **43/43** included files match after CRLF/LF normalization, with the two local corrections recorded in PROVENANCE; **0 content discrepancies**.
+- Frontmatter: **43/43** included entries parsed with the required fields and matching IDs.
+- Fenced Python: **44** included blocks passed syntax compilation; the snippets were not executed.
 - The general archive validator is run by the maintainer; final combined results are recorded in the PR description. External citation targets and technical claims were not comprehensively network-validated.

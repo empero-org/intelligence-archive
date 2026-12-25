@@ -13,20 +13,20 @@
 - **Scope:** only the included technique Markdown files in the categories below were mirrored. Filenames and category paths are unchanged; excluded entries are listed below.
 - **Local review:** source inventory, Markdown/local-link checks, YAML frontmatter, fenced-Python syntax, and artifact scans were performed. No external paper, figure, dataset, weight, checkpoint, or external repository artifact was vendored.
 - **Rights basis:** this mirror relies on the pinned source repository's CC0 declaration for original content and code and its clean-room/independent-pseudocode methodology. Inline Python blocks are part of the CC0 Markdown entries and are illustrative pseudocode; they were syntax-checked, not executed. This is not independent certification of code referenced by external citations or of third-party licenses.
-- **Exclusions:** 4 assigned files were excluded for the confirmed reasons listed below; the remaining 29 files were included.
+- **Exclusions:** 2 assigned files were excluded for the confirmed reasons listed below; the remaining 31 files were included, with two locally corrected from the pinned source as recorded under Local corrections.
 
 ## Category accounting
 
 | Category | Assigned | Mirrored | Excluded |
 |---|---:|---:|---:|
 | `tokenization` | 9 | 9 | 0 |
-| `data-curation` | 13 | 12 | 1 |
-| `data-mixing-curriculum` | 11 | 8 | 3 |
-| **Total** | **33** | **29** | **4** |
+| `data-curation` | 13 | 13 | 0 |
+| `data-mixing-curriculum` | 11 | 9 | 2 |
+| **Total** | **33** | **31** | **2** |
 
 ## Mirrored files
 
-Each destination matches the checked-out source and the pinned source-commit blob after CRLF/LF normalization. Raw checkout line endings can differ; no content other than line endings was changed. Paths below are repository-relative; source paths are relative to the pinned source repository.
+Each destination matches the checked-out source and the pinned source-commit blob after CRLF/LF normalization, except the two locally corrected entries listed under Local corrections. Raw checkout line endings can differ; no content other than line endings was changed. Paths below are repository-relative; source paths are relative to the pinned source repository.
 
 - `pretrain-index/data/tokenization/bpe-and-vocab-scaling.md` — source `techniques/tokenization/bpe-and-vocab-scaling.md`
 - `pretrain-index/data/tokenization/byte-latent-and-dynamic-patching.md` — source `techniques/tokenization/byte-latent-and-dynamic-patching.md`
@@ -40,6 +40,7 @@ Each destination matches the checked-out source and the pinned source-commit blo
 - `pretrain-index/data/data-curation/benchmark-decontamination-and-canary-probes.md` — source `techniques/data-curation/benchmark-decontamination-and-canary-probes.md`
 - `pretrain-index/data/data-curation/ccnet-kenlm-perplexity-filtering.md` — source `techniques/data-curation/ccnet-kenlm-perplexity-filtering.md`
 - `pretrain-index/data/data-curation/html-extraction-and-markdown-table-preservation.md` — source `techniques/data-curation/html-extraction-and-markdown-table-preservation.md`
+- `pretrain-index/data/data-curation/heuristic-and-url-rule-filtering.md` — source `techniques/data-curation/heuristic-and-url-rule-filtering.md` (locally corrected)
 - `pretrain-index/data/data-curation/importance-resampling-and-multidim-selection.md` — source `techniques/data-curation/importance-resampling-and-multidim-selection.md`
 - `pretrain-index/data/data-curation/minhash-and-exact-deduplication.md` — source `techniques/data-curation/minhash-and-exact-deduplication.md`
 - `pretrain-index/data/data-curation/model-based-quality-filtering.md` — source `techniques/data-curation/model-based-quality-filtering.md`
@@ -57,23 +58,29 @@ Each destination matches the checked-out source and the pinned source-commit blo
 - `pretrain-index/data/data-mixing-curriculum/online-dynamic-data-mixing.md` — source `techniques/data-mixing-curriculum/online-dynamic-data-mixing.md`
 - `pretrain-index/data/data-mixing-curriculum/reasoning-cot-midtraining-corpora.md` — source `techniques/data-mixing-curriculum/reasoning-cot-midtraining-corpora.md`
 - `pretrain-index/data/data-mixing-curriculum/repository-level-code-packing-toposort.md` — source `techniques/data-mixing-curriculum/repository-level-code-packing-toposort.md`
+- `pretrain-index/data/data-mixing-curriculum/sequence-length-curriculum.md` — source `techniques/data-mixing-curriculum/sequence-length-curriculum.md` (locally corrected)
+
+## Local corrections
+
+Two entries were re-included after correcting the defect that caused their original exclusion:
+
+- `data-curation/heuristic-and-url-rule-filtering.md` — the word-count guard now rejects `n_words == 0` before the `mean_wlen` division, so whitespace-only input with `min_words=0` no longer divides by zero.
+- `data-mixing-curriculum/sequence-length-curriculum.md` — `stage_batch_config` now requires `target_global_tokens` to be divisible by `tokens_per_micro` (raising otherwise) so the global tokens-per-step invariant holds exactly.
 
 ## Exclusions
 
-**4 of 33 assigned files were excluded.**
+**2 of 33 assigned files were excluded.**
 
-- `data-curation/heuristic-and-url-rule-filtering.md` — Whitespace-only input with min_words=0 reaches a zero-word division.
 - `data-mixing-curriculum/continual-pretraining-replay-and-scheduling.md` — Function returns counts rather than the sampled indices promised by its API and ignores rng.
 - `data-mixing-curriculum/multilingual-temperature-sampling-unimax.md` — Infeasible budgets and zero counts are mishandled, undermining the hard-cap claim.
-- `data-mixing-curriculum/sequence-length-curriculum.md` — Floor division does not preserve the claimed global tokens-per-step invariant.
 
 Excluded files were removed from the destination; the pinned source files were not modified.
 
 ## Validation results
 
-- Mirror integrity: **29/29** files match after CRLF/LF normalization; **0 content discrepancies**.
-- YAML frontmatter: **29/29** entries parsed with required fields and matching IDs; **0 errors**.
-- Fenced Python: **29** blocks passed syntax compilation; **0 syntax errors**. Snippets were not executed.
+- Mirror integrity: **31/31** files match after CRLF/LF normalization, with the two local corrections recorded above; **0 content discrepancies**.
+- YAML frontmatter: **31/31** entries parsed with required fields and matching IDs; **0 errors**.
+- Fenced Python: **31** blocks passed syntax compilation; **0 syntax errors**. Snippets were not executed.
 - General archive validation is run by the maintainer after this metadata update; final combined results are recorded in the PR description.
 - External citation targets, external licenses, and technical claims were not comprehensively network-validated. The upstream npm validation suite was not run because dependencies were not installed.
 

@@ -2,7 +2,7 @@
 
 ## CC0 notice for mirrored pretrain-index files
 
-The 41 Markdown files listed in [PROVENANCE.md](PROVENANCE.md) are mirrored from **Sudhendra/pretrain-index** at commit `43d662b513b47cb68180d7b075171f3bba807f06`. The source repository's `LICENSE` states:
+The 43 Markdown files listed in [PROVENANCE.md](PROVENANCE.md) are mirrored from **Sudhendra/pretrain-index** at commit `43d662b513b47cb68180d7b075171f3bba807f06`. The source repository's `LICENSE` states:
 
 > To the extent possible under law, the authors of pretrain-index have waived
 > all copyright and related or neighboring rights to original content and code

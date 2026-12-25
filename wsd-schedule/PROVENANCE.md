@@ -2,7 +2,7 @@
 
 ## Scope
 
-This note is original coverage of the technique id `wsd-schedule`, which the `pretrain-index` edge graph cites 16 times but which has no mirrored file. It covers the Warmup-Stable-Decay learning-rate schedule: the formula, the reported evidence, decay-phase design choices, branching and reuse, and pitfalls.
+This note is original coverage of the technique id `wsd-schedule`, which the `pretrain-index` edge graph cites 16 times; the mirror entry was re-included after local correction. It covers the Warmup-Stable-Decay learning-rate schedule: the formula, the reported evidence, decay-phase design choices, branching and reuse, and pitfalls.
 
 Boundary with existing archive material, checked 2026-12-24: no `wsd-schedule/` folder existed. Decay-free schedules, checkpoint merging, weight averaging, and anytime training are covered in `../pretraining-checkpoint-merging/` and `../weight-averaging-mechanisms/`; the data side of the decay phase is in the mirror entry `../pretrain-index/data/data-mixing-curriculum/mid-training-annealing-cooldown.md`. This note covers the schedule itself and links those notes instead of repeating their pins.
 

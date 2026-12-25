@@ -13,20 +13,20 @@
 - **Scope:** only the included technique Markdown files in the categories below were mirrored. Filenames and category paths are unchanged; excluded entries are listed below.
 - **Local review:** source inventory, Markdown/local-link checks, YAML frontmatter, fenced-Python syntax, and artifact scans were performed. No external paper, figure, dataset, weight, checkpoint, or external repository artifact was vendored.
 - **Rights basis:** this mirror relies on the pinned source repository's CC0 declaration for original content and code and its clean-room/independent-pseudocode methodology. Inline Python blocks are part of the CC0 Markdown entries and are illustrative pseudocode; they were syntax-checked, not executed. This is not independent certification of code referenced by external citations or of third-party licenses.
-- **Exclusions:** 9 assigned files were excluded for the confirmed reasons listed below; the remaining 31 files were included.
+- **Exclusions:** 8 assigned files were excluded for the confirmed reasons listed below; the remaining 32 files were included, with one locally corrected from the pinned source as recorded under Local corrections.
 
 ## Category accounting
 
 | Category | Assigned | Mirrored | Excluded |
 |---|---:|---:|---:|
 | `parallelism-communication` | 20 | 18 | 2 |
-| `memory-activation-kernels` | 11 | 7 | 4 |
+| `memory-activation-kernels` | 11 | 8 | 3 |
 | `fault-tolerance-ops` | 9 | 6 | 3 |
-| **Total** | **40** | **31** | **9** |
+| **Total** | **40** | **32** | **8** |
 
 ## Mirrored files
 
-Each destination matches the checked-out source and the pinned source-commit blob after CRLF/LF normalization. Raw checkout line endings can differ; no content other than line endings was changed. Paths below are repository-relative; source paths are relative to the pinned source repository.
+Each destination matches the checked-out source and the pinned source-commit blob after CRLF/LF normalization, except the one locally corrected entry listed under Local corrections. Raw checkout line endings can differ; no content other than line endings was changed. Paths below are repository-relative; source paths are relative to the pinned source repository.
 
 - `pretrain-index/systems/parallelism-communication/5d-parallelism-topology-mapping.md` — source `techniques/parallelism-communication/5d-parallelism-topology-mapping.md`
 - `pretrain-index/systems/parallelism-communication/async-tp-gemm-comm-overlap.md` — source `techniques/parallelism-communication/async-tp-gemm-comm-overlap.md`
@@ -48,6 +48,7 @@ Each destination matches the checked-out source and the pinned source-commit blo
 - `pretrain-index/systems/parallelism-communication/zero-plusplus-quantized-collectives.md` — source `techniques/parallelism-communication/zero-plusplus-quantized-collectives.md`
 - `pretrain-index/systems/memory-activation-kernels/compressed-activation-checkpointing-actnn.md` — source `techniques/memory-activation-kernels/compressed-activation-checkpointing-actnn.md`
 - `pretrain-index/systems/memory-activation-kernels/flex-attention-and-regional-compile.md` — source `techniques/memory-activation-kernels/flex-attention-and-regional-compile.md`
+- `pretrain-index/systems/memory-activation-kernels/flash-attention-training-backward.md` — source `techniques/memory-activation-kernels/flash-attention-training-backward.md` (locally corrected)
 - `pretrain-index/systems/memory-activation-kernels/fused-chunked-cross-entropy.md` — source `techniques/memory-activation-kernels/fused-chunked-cross-entropy.md`
 - `pretrain-index/systems/memory-activation-kernels/fused-transformer-block-kernels-liger.md` — source `techniques/memory-activation-kernels/fused-transformer-block-kernels-liger.md`
 - `pretrain-index/systems/memory-activation-kernels/quantized-optimizer-states-8bit.md` — source `techniques/memory-activation-kernels/quantized-optimizer-states-8bit.md`
@@ -60,15 +61,20 @@ Each destination matches the checked-out source and the pinned source-commit blo
 - `pretrain-index/systems/fault-tolerance-ops/rdma-congestion-control-rail-fabrics.md` — source `techniques/fault-tolerance-ops/rdma-congestion-control-rail-fabrics.md`
 - `pretrain-index/systems/fault-tolerance-ops/silent-data-corruption-and-straggler-mitigation.md` — source `techniques/fault-tolerance-ops/silent-data-corruption-and-straggler-mitigation.md`
 
+## Local corrections
+
+One entry was re-included after correcting the defect that caused its original exclusion:
+
+- `memory-activation-kernels/flash-attention-training-backward.md` — the pseudocode now uses `flash_attn_varlen_func` with `cu_seqlens` (and `max_seqlen`) for packed-document isolation instead of `is_causal=True` alone; the smoke test now says to wrap any SDPA call in `sdpa_kernel([SDPBackend.FLASH_ATTENTION])`.
+
 ## Exclusions
 
-**9 of 40 assigned files were excluded.**
+**8 of 40 assigned files were excluded.**
 
 - `parallelism-communication/ragged-shard-vescale-fsdp.md` — align_unit is unused, so the advertised block-aligned sharding is not implemented.
 - `parallelism-communication/striped-attention-loongtrain-2d-cp.md` — Padding/causal rule can leak row-zero attention despite the claimed exact mask.
 - `memory-activation-kernels/cuda-graphs-and-expandable-segments.md` — Graph capture/gradient clearing and LR update logic can produce incorrect replay behavior.
 - `memory-activation-kernels/flash-attention-4-blackwell.md` — torch.max tuple result is passed as a tensor to torch.maximum.
-- `memory-activation-kernels/flash-attention-training-backward.md` — Causal masking alone does not provide the claimed packed-document isolation.
 - `memory-activation-kernels/zero-offload-infinity-cpu-nvme.md` — Prefetch synchronization can read the CPU slot before the D2H copy completes.
 - `fault-tolerance-ops/batch-invariant-deterministic-kernels.md` — torch.mean does not implement the promised fixed reduction tree or custom dispatch.
 - `fault-tolerance-ops/slice-granularity-elastic-training.md` — Background repair is a no-op and try_rejoin is never invoked.
@@ -78,9 +84,9 @@ Excluded files were removed from the destination; the pinned source files were n
 
 ## Validation results
 
-- Mirror integrity: **31/31** files match after CRLF/LF normalization; **0 content discrepancies**.
-- YAML frontmatter: **31/31** entries parsed with required fields and matching IDs; **0 errors**.
-- Fenced Python: **31** blocks passed syntax compilation; **0 syntax errors**. Snippets were not executed.
+- Mirror integrity: **32/32** files match after CRLF/LF normalization, with the one local correction recorded above; **0 content discrepancies**.
+- YAML frontmatter: **32/32** entries parsed with required fields and matching IDs; **0 errors**.
+- Fenced Python: **32** blocks passed syntax compilation; **0 syntax errors**. Snippets were not executed.
 - General archive validation is run by the maintainer after this metadata update; final combined results are recorded in the PR description.
 - External citation targets, external licenses, and technical claims were not comprehensively network-validated. The upstream npm validation suite was not run because dependencies were not installed.
 
