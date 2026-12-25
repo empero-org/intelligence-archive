@@ -103,7 +103,7 @@ Excluded files were removed from the destination; the pinned source files were n
 
 - Mirror integrity: **43/43** files match after CRLF/LF normalization, with the two local corrections recorded above; **0 content discrepancies**.
 - YAML frontmatter: **43/43** entries parsed with required fields and matching IDs; **0 errors**.
-- Fenced Python: **44** blocks passed syntax compilation; **0 syntax errors**. Snippets were not executed.
+- Fenced Python: **44** blocks passed syntax compilation; **0 syntax errors**. Snippets were not executed, except the locally corrected blocks, which were run on CPU.
 - General archive validation is run by the maintainer after this metadata update; final combined results are recorded in the PR description.
 - External citation targets, external licenses, and technical claims were not comprehensively network-validated. The upstream npm validation suite was not run because dependencies were not installed.
 

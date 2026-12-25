@@ -21,4 +21,4 @@ Frontmatter edges are preserved as source metadata and may reference excluded or
 
 The source repository declares its original content and code to be **CC0 1.0 Universal** and describes clean-room original synthesis. That declaration is the rights basis, not an independent certification of every embedded snippet, technical claim, or third-party license. Newly written archive metadata is provided under **MITNC-1.0**; no third-party material is relicensed.
 
-No external papers, figures, datasets, weights, checkpoints, or standalone third-party code artifacts are vendored. Inline pseudocode is preserved in the included Markdown entries and was syntax-checked, not executed.
+No external papers, figures, datasets, weights, checkpoints, or standalone third-party code artifacts are vendored. Inline pseudocode is preserved in the included Markdown entries and was syntax-checked, not executed, except the sixteen locally corrected blocks, which were run on CPU.

@@ -22,5 +22,5 @@ The source repository dedicates its original content and code to **CC0 1.0 Unive
 
 - Mirror integrity: **21/21** included files match after CRLF/LF normalization, with the three local corrections recorded in PROVENANCE; **0 content discrepancies**.
 - Frontmatter: **21/21** included entries parsed with the required fields and matching IDs.
-- Fenced Python: **21** included blocks passed syntax compilation; the snippets were not executed.
+- Fenced Python: **21** included blocks passed syntax compilation; the snippets were not executed, except the locally corrected blocks, which were run on CPU.
 - The general archive validator is run by the maintainer; final combined results are recorded in the PR description. External citation targets and technical claims were not comprehensively network-validated.
