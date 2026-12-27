@@ -104,6 +104,32 @@ Expected healthy output includes zero broken local links, zero local/draft hygie
 
 7. Commit with a focused message and open a pull request against `main` describing what changed and which sources or pins were used.
 
+### Syncing and cleaning up checkouts
+
+Run the routine in this order before creating a worktree, and again after a pull request merges:
+
+```text
+git restore .
+git fetch --prune origin
+git merge --ff-only origin/main
+```
+
+`git restore .` comes first because a fast-forward merge aborts while the working tree has uncommitted edits. Archive notes are content-only, so uncommitted edits in a maintainer checkout are scratch work and should be discarded rather than merged. Then create the worktree from the updated commit:
+
+```text
+git worktree add ../<topic> -b research/<topic> origin/main
+```
+
+After the pull request is merged, remove the worktree and delete its merged branch:
+
+```text
+git worktree remove --force ../<topic>
+git branch -D research/<topic>
+git worktree prune
+```
+
+If `main` is already checked out in another worktree, `git checkout main` fails there; sync that checkout with `git restore .` and the ff-only merge instead of switching branches. Check `git merge-base --is-ancestor <branch> origin/main` before deleting a branch, and leave any unmerged branch in place.
+
 ## Quick reference
 
 | Path | Purpose |
