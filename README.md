@@ -97,6 +97,7 @@ Content is added incrementally. Current topic folders include:
 - [FlashAttention and its training backward pass](flash-attention-training-backward/) -- IO-aware exact attention, what the backward pass saves and recomputes, the FlashAttention-1/2/3 progression, and pitfalls.
 - [Preference optimization](preference-optimization/) -- reward models, PPO-based RLHF, DPO and its variants, self-play methods, and RLAIF, with the PPO-versus-DPO evidence and length-bias caveats.
 - [RLVR and GRPO](rlvr-grpo/) -- verifiable-reward RL and GRPO-style reasoning RL: policy-gradient variants, process reward models and verifiers, test-time compute, and the sharpening-versus-expansion debate.
+- [Nesterov Policy Optimization](nesterov-policy-optimization/) -- off-policy RL with a Nesterov-updated moving anchor: Policy Mirror Descent objective, stale-rollout stability, forgetting versus output sharpening, and the reported 35B reasoning and agentic results.
 - [Speculative decoding](speculative-decoding/) -- draft-verify decoding with draft models, self-speculative and n-gram methods, Medusa, EAGLE, tree attention, lookahead, and native speculative architectures.
 - [Knowledge distillation](knowledge-distillation/) -- training-time logit, feature, sequence, on-policy, reasoning, self-distillation, and pretraining logit distillation, with divergence and recovery caveats.
 - [Pruning and sparsity](pruning-sparsity/) -- SparseGPT, Wanda, structured pruning, Minitron-style distillation recovery, sparse-to-sparse training, and 2:4 hardware sparsity.
