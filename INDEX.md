@@ -82,6 +82,7 @@ intelligence-archive/
 │   └── examples/
 ├── muonh-muonc/
 ├── nanogpt-ngram-precompute/
+├── nesterov-policy-optimization/
 ├── omegaloop/
 ├── optimization/
 ├── pivotrl/
@@ -192,6 +193,7 @@ Each entry gives the folder's own title and a one- or two-sentence summary drawn
 - [mudd-family](mudd-family/) — MUDD, MUDDFormer, and the Limette/Limite name check. Separates MUDD and MUDDFormer residual-connection and depth-attention designs, and checks the Limette/Limite naming against primary sources.
 - [muonh-muonc](muonh-muonc/) — MuonH and MuonC: norm projection versus corrected weight decay. Compares MuonH (Muon wrapped in Hyperball norm projection) and MuonC (Muon with corrected weight decay), with paper pins and implementation caveats.
 - [nanogpt-ngram-precompute](nanogpt-ngram-precompute/) — NanoGPT n-gram precompute: what is actually cached. A corrective note on n-gram precomputation in the modded-nanogpt speedrun: there is no dataset-wide off-clock n-gram table; the hashed embedding table is learned during the timed run.
+- [nesterov-policy-optimization](nesterov-policy-optimization/) -- Nesterov Policy Optimization: a moving-anchor mirror-descent objective for off-policy RL. A Policy Mirror Descent update against a Nesterov-updated anchor of the learner's parameters, a ratio-free variance objective, and reported stale-rollout results with the forgetting-versus-sharpening decomposition.
 - [omegaloop](omegaloop/) — OmegaLoop: scalable deep looping in language models. OmegaLoop builds on the prelude–core–coda looped architecture. The reported model is a 4.8B-parameter mixture-of-experts model with about 0.46B active parameters per token, pretrained on 100B tokens.
 - [optimization](optimization/) — Optimization: Muon, zeroth-order methods, and step-efficient training. This note treats optimization as one connected topic: orthogonalized first-order updates, forward-only gradient estimation, activation perturbation, and benchmarks that separate step efficiency from wall-clock…
 - [pivotrl](pivotrl/) — PivotRL: turn-level RL from SFT trajectories for agentic post-training. PivotRL addresses the compute/generalization tension in long-horizon agentic post-training. It extracts assistant turns from expert SFT trajectories, profiles them offline under a frozen reference policy, and retains…
